@@ -245,8 +245,16 @@ select:focus, input:focus, textarea:focus { outline: 2px solid var(--accent); ou
   .fields { grid-template-columns: 1fr; }
   .span-2 { grid-column: auto; }
 }
-/* Narrow phones: six tools in the menu still fit. */
+/* Narrow phones: seven tools in the menu still fit at 375px. Narrower, the menu scrolls (site.js keeps the
+   open tool in view) and fades out at the edge with more tools past it. */
 @media (max-width: 420px) {
   .sitenav { gap: 4px; }
-  .site-links a { padding: 7px 3px; }
+  .site-links { gap: 0; }
+  .site-links a { padding: 7px 2px; font-size: 12px; }
+}
+.site-links.more-right { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
+.site-links.more-left { -webkit-mask-image: linear-gradient(to left, #000 82%, transparent); mask-image: linear-gradient(to left, #000 82%, transparent); }
+.site-links.more-left.more-right {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
 }

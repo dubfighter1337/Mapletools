@@ -168,7 +168,8 @@
     return data;
   }
 
-  // Your characters, their Boss Planner and Dailies data, your custom tasks (and ones they use) and presets.
+  // Your characters, their Boss Planner and Dailies data, your custom tasks (and ones they use), presets
+  // and your Event ticks.
   function backupData() {
     const ids = myCharIds();
     const pick = (obj) => Object.fromEntries(ids.filter((id) => obj[id]).map((id) => [id, obj[id]]));
@@ -182,6 +183,7 @@
       tasks: pick(doc.tasks.chars),
       custom: own(doc.tasks.custom, (id) => used.has(id)),
       presets: { planner: own(doc.planner.presets), tasks: own(doc.tasks.presets) },
+      events: Object.fromEntries(Object.entries(doc.events).filter(([, byPlayer]) => byPlayer[me()]).map(([eid, byPlayer]) => [eid, byPlayer[me()]])),
     };
   }
 
@@ -193,7 +195,7 @@
     dialog(`
       <h2>Your backup</h2>
       <p class="small">${copied ? 'Copied. ' : ''}${n} character${n === 1 ? '' : 's'} with their bosses and dailies${
-        Object.keys(data.custom).length ? ', and your custom tasks' : ''}. Keep it somewhere safe, or paste it in
+        Object.keys(data.custom).length ? ', your custom tasks' : ''}${Object.keys(data.events).length ? ', your Event ticks' : ''}. Keep it somewhere safe, or paste it in
         <b>Restore backup</b> on another device or in another party.</p>
       <textarea class="backup-text" readonly rows="5" aria-label="Backup text">${esc(text)}</textarea>
       <div class="dialog-actions"><button type="button" class="btn ghost" id="backup-copy">Copy again</button>
@@ -260,6 +262,9 @@
     const presets = data.presets || {};
     for (const [id, p] of Object.entries(presets.planner || {})) if (!doc.planner.presets[id]) updates[`planner/presets/${id}`] = { ...p, owner: me() };
     for (const [id, p] of Object.entries(presets.tasks || {})) if (!doc.tasks.presets[id]) updates[`tasks/presets/${id}`] = { ...p, owner: me() };
+    for (const [eid, ticks] of Object.entries(data.events || {})) {
+      for (const [tid, at] of Object.entries(ticks)) updates[`events/${eid}/${me()}/${tid}`] = at;
+    }
     Party.update(updates)
       .then(() => Site.toast(`Restored ${Object.keys(data.characters).length} character${Object.keys(data.characters).length === 1 ? '' : 's'}`))
       .catch((err) => Site.toast(err.message));

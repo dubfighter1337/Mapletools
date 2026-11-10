@@ -10,6 +10,7 @@ Tools for a MapleStory party, live at https://dubfighter1337.github.io/Mapletool
 | **Boss Planner** (`planner.html`) | Per character: the weekly bosses, crystals (14 per character, 180 per world) and mesos. Ticking a schedule group ticks its bosses here. |
 | **Dailies** (`dailies.html`) | Per character: daily, weekly and monthly tasks (symbols, Monster Park, Ursus, daily bosses, guild, ...) plus custom ones. |
 | **Boss Info** (`bossinfo.html`) | Every weekly and monthly boss: level, HP, ARC / SAC needed and crystal; click a boss for party size, time limit, deaths and drops. |
+| **Event** (`event.html`) | The current event's checklist (now Challenger World 4, Day 0) with a checkbox on every line, green when done. Ticked per player, not per character. |
 
 The menu on every page comes from `TOOLS` in `app/site.js`; add a new tool there. The logo is
 `app/mushroom.png`, made from a MapleStory mushroom picture by `tools/make-logo.ps1` (recolours it to the
@@ -45,7 +46,7 @@ The **Your devices** card on the Characters page (`app/devices.js`):
   Scanning it on a phone opens MapleTools as you in your party, so phone and PC stay in sync. Without a party,
   **Sync with my phone** first makes a party of your own (with your characters in it) and then shows the code.
 - **Copy backup / Restore backup**: your characters with their Boss Planner and Dailies picks, your custom
-  tasks and presets as one piece of text (`MT1.` + compressed JSON). Restoring makes them yours in the
+  tasks and presets, and your Event ticks, as one piece of text (`MT1.` + compressed JSON). Restoring makes them yours in the
   current party or on this device; a character with the same name is replaced instead of duplicated.
 
 ## Characters
@@ -104,6 +105,16 @@ boxes, Boss Ring Boxes, Sol Erda and Whisper crystals. The numbers come from:
   worlds only, and only those drops (the filter is in the script). Run it again after a patch for new drops.
 - `data/boss-party.js`: the most players per difficulty, from the same wiki run (Extreme Lotus 2, the Grandis
   bosses 3). The Boss Schedule caps a group at it and the Boss Planner splits a crystal no further.
+
+## Event
+
+The current event's checklist, from `data/events.js` (`app/event.js`). Every line has a checkbox and turns
+green when ticked; lines under a task (the event rings, the bosses) have their own. Ticks are saved per
+player (`events/<eventId>/<playerId>` in the party), not per character, because event characters (a new
+Challenger World) often don't exist yet. In a party you see how far the others are.
+
+For the next event, replace the list in `data/events.js` and give it a new `id`: everyone starts with
+nothing ticked. Keep a line's `id` when only its text changes, so its tick stays.
 
 ## Upcoming patches
 
@@ -297,7 +308,7 @@ app/site.js, site.css    shared menu, helpers and styles
 app/party.js          party data (local, or live via Firebase)
 app/bossing.js        boss helpers shared by the schedule and planner (resets, which bosses a group clears)
 app/config.js         Firebase config + character lookup relay URL
-app/roster.*, hexa.*, bosses.*, planner.*, dailies.*   one script + stylesheet per page
+app/roster.*, hexa.*, bosses.*, planner.*, dailies.*, event.*   one script + stylesheet per page
 app/devices.js        Characters page: QR code / device link and backup
 app/arrange.js        drag and drop for Reorder (characters) and Arrange (schedule layout)
 app/tracker.css       character cards shared by the Boss Planner and Dailies
@@ -309,6 +320,8 @@ data/boss-info.js     boss level, HP and Force needed per difficulty (from the b
 data/boss-details.js  party, time limit, deaths and drops per difficulty (from the wiki)
 data/boss-party.js    the most players per boss difficulty (from the wiki)
 bossinfo.html         Boss Info
+event.html            Event (the current event's checklist)
+data/events.js        the Event checklist
 database.rules.json   Firebase Realtime Database rules
 tools/lookup-relay.gs  character lookup relay (Google Apps Script)
 data/hexa-costs.js    HEXA cost tables

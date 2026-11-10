@@ -10,6 +10,7 @@ window.Site = (function () {
     { id: 'planner', href: 'planner.html', label: 'Boss Planner', short: 'Planner', desc: 'Each character\'s weekly bosses, crystals and mesos. Ticks itself from the schedule.' },
     { id: 'dailies', href: 'dailies.html', label: 'Dailies', desc: 'Daily and weekly tasks per character: symbols, Monster Park, Ursus, daily bosses, guild.' },
     { id: 'bossinfo', href: 'bossinfo.html', label: 'Boss Info', short: 'Info', desc: 'Every boss at a glance: level, HP, Force needed, crystal, and its drops.' },
+    { id: 'event', href: 'event.html', label: 'Event', desc: 'The current event\'s checklist, ticked off per player.' },
   ];
   const PARTY_KEY = 'mapletools-party';
 
@@ -297,6 +298,19 @@ window.Site = (function () {
       <a class="party-chip" href="index.html#party" title="${party ? `Party code ${formatCode(party.code)}` : 'Not in a party'}">
         <span class="dot" id="party-dot"></span><span class="chip-label">${esc(party ? party.name || 'Party' : 'No party')}</span>
       </a>`;
+
+    // A menu too wide for the screen scrolls: show the open tool, and fade the edges that have more.
+    const links = el.querySelector('.site-links');
+    const active = links.querySelector('.is-active');
+    const edges = () => {
+      links.classList.toggle('more-left', links.scrollLeft > 2);
+      links.classList.toggle('more-right', links.scrollLeft + links.clientWidth < links.scrollWidth - 2);
+    };
+    const past = active ? active.getBoundingClientRect().right - links.getBoundingClientRect().right : 0;
+    if (past > 0) links.scrollLeft += past;
+    edges();
+    links.addEventListener('scroll', edges, { passive: true });
+    window.addEventListener('resize', edges);
   }
 
   // 'live' | 'offline' | 'connecting' | 'local'

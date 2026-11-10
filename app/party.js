@@ -13,6 +13,7 @@
 //                 presets: { <presetId>: { name, owner, sel } } }
 //   tasks:      { chars: { <charId>: { sel: { <taskId>: true }, done: { <taskId>: tickedAt | { n, at } }, hidden } },
 //                 custom: { <taskId>: { name, reset, owner } }, presets: { <presetId>: { name, owner, sel } } }
+//   events:     { <eventId>: { <playerId>: { <taskId>: tickedAt } } }   Event page, per player (data/events.js)
 window.Party = (function () {
   'use strict';
 
@@ -42,6 +43,7 @@ window.Party = (function () {
       schedule: { groups: s.groups || {}, resets: s.resets || {}, layout: s.layout || {} },
       planner: { chars: p.chars || {}, presets: p.presets || {} },
       tasks: { chars: t.chars || {}, custom: t.custom || {}, presets: t.presets || {} },
+      events: d.events || {},
     };
   }
 
@@ -157,6 +159,16 @@ window.Party = (function () {
     return updates;
   }
 
+  // This device's Event ticks for a party player. They always come along (they're the player's own
+  // progress, not characters) and are merged per task, so ticks from another device stay.
+  function localEventTicks(playerId) {
+    const updates = {};
+    for (const [eid, byPlayer] of Object.entries(localDoc().events)) {
+      for (const [tid, at] of Object.entries(byPlayer[LOCAL_PLAYER] || {})) updates[`events/${eid}/${playerId}/${tid}`] = at;
+    }
+    return updates;
+  }
+
   async function create(partyName, playerName, bringLocal) {
     const db = await firebaseDb();
     let code = randomCode();
@@ -166,6 +178,7 @@ window.Party = (function () {
       meta: { name: partyName, createdAt: Date.now() },
       [`players/${pid}`]: { name: playerName, joinedAt: Date.now() },
       ...(bringLocal ? localDataFor(pid, true) : {}),
+      ...localEventTicks(pid),
     };
     await db.ref(`parties/${code}`).update(updates);
     Site.setPartyInfo({ code, name: partyName, playerId: pid });
@@ -192,9 +205,14 @@ window.Party = (function () {
       await db.ref(`parties/${code}`).update({
         [`players/${pid}`]: { name: newName, joinedAt: Date.now() },
         ...(bringLocal ? localDataFor(pid, false) : {}),
+        ...localEventTicks(pid),
       });
-    } else if (bringLocal && Object.keys(localDoc().characters).length) {
-      await db.ref(`parties/${code}`).update(localDataFor(pid, false));
+    } else {
+      const updates = {
+        ...(bringLocal && Object.keys(localDoc().characters).length ? localDataFor(pid, false) : {}),
+        ...localEventTicks(pid),
+      };
+      if (Object.keys(updates).length) await db.ref(`parties/${code}`).update(updates);
     }
     Site.setPartyInfo({ code, name: meta.name, playerId: pid });
   }

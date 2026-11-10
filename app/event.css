@@ -1,0 +1,56 @@
+/* Event page: the current event's checklist (data/events.js), a checkbox on every line, green once done. */
+.page-tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.hide-done { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.hide-done input { accent-color: var(--accent); }
+.ev-part {
+  display: inline-block; vertical-align: middle; margin-left: 4px; padding: 3px 10px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+/* Progress: yours, and in a party everyone who ticked something. */
+.ev-stat { min-width: 150px; }
+.ev-bar { display: block; height: 4px; margin-top: 6px; border-radius: 2px; background: var(--panel-2); overflow: hidden; }
+.ev-bar i { display: block; height: 100%; background: var(--accent); }
+.stat.is-complete .ev-bar i { background: var(--good); }
+
+/* Sections flow in two columns on wide screens, one on phones. */
+.ev-sections { columns: 2 460px; column-gap: 14px; }
+.ev-sec {
+  break-inside: avoid; margin: 0 0 14px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+}
+.ev-sec.is-done { border-color: var(--good); }
+.ev-sec-head { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.ev-sec-head h2 { flex: 1; min-width: 0; margin: 0; font-size: 14px; }
+.ev-num {
+  width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; flex: none;
+  font-size: 12px; font-weight: 800; color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--tile));
+}
+.ev-count {
+  font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; font-variant-numeric: tabular-nums;
+  color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.ev-sec.is-done .ev-num, .ev-sec.is-done .ev-count { background: var(--good); color: var(--bg); }
+
+.ev-list, .ev-sub { list-style: none; margin: 0; padding: 0; }
+.ev-list { padding: 4px; display: flex; flex-direction: column; gap: 1px; }
+.ev-line { display: flex; align-items: flex-start; gap: 9px; padding: 5px 8px; border-radius: 8px; cursor: pointer; font-size: 13.5px; line-height: 1.4; }
+.ev-line:hover { background: var(--panel-2); }
+.ev-line input { flex: none; width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--good); cursor: pointer; }
+.ev-line.is-done, .ev-line.is-done:hover { background: var(--good-bg); color: var(--good); }
+.ev-sub { padding-left: 25px; }
+.ev-sub .ev-line { padding-top: 3px; padding-bottom: 3px; font-size: 13px; }
+.ev-note { margin: 0 0 3px; padding: 0 8px 0 33px; font-size: 12px; line-height: 1.4; color: var(--muted); }
+.ev-task.is-done > .ev-note { opacity: .7; }
+.ev-tag {
+  display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 5px; vertical-align: 1px;
+  font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .4px;
+  color: var(--warn); background: color-mix(in srgb, var(--warn) 15%, transparent);
+}
+.ev-all { margin: 0; padding: 10px 14px; font-size: 13px; color: var(--good); }
+
+@media (max-width: 640px) {
+  .page-tools { width: 100%; }
+  .ev-stat { min-width: 0; }
+  .ev-line { font-size: 13px; }
+}
