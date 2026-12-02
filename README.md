@@ -232,10 +232,27 @@ powershell -ExecutionPolicy Bypass -File tools\import-metumtam.ps1
 powershell -ExecutionPolicy Bypass -File tools\import-metumtam.ps1 -Only kain,lara
 ```
 
-It skips `hoyoung`, `ren`, `erel` and `sia` (they have their own sources; change with `-Skip`), downloads
+It skips `hoyoung`, `ren`, `erel`, `sia` and `wind_archer` (they have their own sources; change with `-Skip`), downloads
 icons it doesn't have yet, adds Sol Janus (not in Metumtam's orders), and treats each HEXA Stat step as
 "level that stat node to 20". Third skill nodes only have Korean names in Metumtam; they show as
 "Skill III" with the Korean name in the tooltip.
+
+### A better priority order from a tracker sheet
+
+Some classes have a community tracker sheet with a better (GMS) efficiency order than MapleScouter's, as a
+list of one level-up per row under the headers **Skill Name** and **Level** ("Lv. 01"). To use its order
+for a class that's already in MapleTools:
+
+```
+powershell -ExecutionPolicy Bypass -File tools\import-order.ps1 -Id wind_archer -Source "https://docs.google.com/spreadsheets/d/1OTzSShmoZ26MREzUkKt6BRF5nEWuIOxHd6wwTZrIWWY/edit" -OrderName "Efficiency order (WA tracker sheet)"
+```
+
+Only the class's priority order changes: its nodes, icons and ids stay, so everyone's saved levels do too.
+The sheet's skill names are matched to the class's nodes (a name with "/" matches any of its parts, small
+spelling differences are fine; the script prints every match, and `-Map @{ '<sheet name>' = '<node id>' }`
+fixes one it can't place). A skill on its own list in the sheet (Sol Janus) stays out of the order. Costs
+come from `data/hexa-costs.js` as for every class. Wind Archer's order comes from this; add a class done this
+way to the Metumtam importer's `-Skip` list, or a Metumtam refresh would bring back MapleScouter's order.
 
 ### Icons
 
@@ -330,6 +347,7 @@ data/icons/           node icons
 data/my-levels.js     your starting levels from your sheets (local only, not in git)
 tools/import-class.ps1  sheet -> data importer
 tools/import-metumtam.ps1  Metumtam data.js -> the other 50 classes
+tools/import-order.ps1  tracker sheet's efficiency order -> a class's priority order (Wind Archer)
 tools/fetch-icons.ps1   wiki -> skill icons
 tools/lib/              shared helpers (xlsx reader, class file writer)
 tools/serve.ps1       optional local web server (http://localhost:8765)

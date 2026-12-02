@@ -17,8 +17,9 @@ param(
   [string]$AssetBase = 'https://darealshekel.github.io/Metumtam/',
   # Metumtam class ids to import (default: all of them minus -Skip).
   [string[]]$Only,
-  # Classes that come from elsewhere: Soushi's sheets (hoyoung, ren) and the Erda Link trackers (erel, sia).
-  [string[]]$Skip = @('hoyoung', 'ren', 'erel', 'sia')
+  # Classes that come from elsewhere: Soushi's sheets (hoyoung, ren), the Erda Link trackers (erel, sia)
+  # and classes whose priority order comes from a tracker sheet (tools/import-order.ps1: wind_archer).
+  [string[]]$Skip = @('hoyoung', 'ren', 'erel', 'sia', 'wind_archer')
 )
 
 $ErrorActionPreference = 'Stop'
