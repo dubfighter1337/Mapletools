@@ -4,7 +4,8 @@ window.Site = (function () {
   'use strict';
 
   const TOOLS = [
-    { id: 'roster', href: 'index.html', label: 'Characters', short: 'Roster', desc: 'Your party and everyone\'s characters.' },
+    { id: 'roster', href: 'index.html', label: 'Characters', short: 'Chars', desc: 'Your characters, your login and your devices.' },
+    { id: 'party', href: 'party.html', label: 'Party', desc: 'Your parties and everyone\'s characters in them.' },
     { id: 'hexa', href: 'hexa.html', label: 'HEXA Planner', short: 'HEXA', desc: 'Click your 6th job nodes up and see what to level next.' },
     { id: 'bosses', href: 'bosses.html', label: 'Boss Schedule', short: 'Schedule', desc: 'Weekly and monthly boss groups, ticked off live with your party.' },
     { id: 'planner', href: 'planner.html', label: 'Boss Planner', short: 'Planner', desc: 'Each character\'s weekly bosses, crystals and mesos. Ticks itself from the schedule.' },
@@ -12,7 +13,7 @@ window.Site = (function () {
     { id: 'bossinfo', href: 'bossinfo.html', label: 'Boss Info', short: 'Info', desc: 'Every boss at a glance: level, HP, Force needed, crystal, and its drops.' },
     { id: 'event', href: 'event.html', label: 'Event', desc: 'The current event\'s checklist, ticked off per player.' },
   ];
-  const PARTY_KEY = 'mapletools-party';
+  const SESSION_KEY = 'mapletools-login';
 
   // Pages link their files as app/x.js?v=<stamp> (set by tools/bump-version.ps1), so after an update a
   // browser can't pair the new page with an old cached file. asset() gives later-loaded files the same stamp.
@@ -34,9 +35,10 @@ window.Site = (function () {
     } catch (e) { /* storage unavailable */ }
   }
 
-  // { code, name, playerId } while this browser is in a party, otherwise null.
-  const partyInfo = () => readJSON(PARTY_KEY, null);
-  const setPartyInfo = (info) => writeJSON(PARTY_KEY, info);
+  // While logged in: { key, account, name (login name, null before a PIN is set), party (the code being
+  // looked at), partyName, parties: [{ code, name }] }. Logged out: null. Kept up to date by Party.
+  const session = () => readJSON(SESSION_KEY, null);
+  const setSession = (s) => writeJSON(SESSION_KEY, s);
 
   function uid(prefix) {
     return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -284,20 +286,52 @@ window.Site = (function () {
   const WORLDS = { 30: 'Luna', 45: 'Kronos', 46: 'Solis', 70: 'Hyperion' };
   const worldName = (id) => WORLDS[id] || '';
 
+  // The chip on the right: "Log in", or the party you're looking at with a menu to switch to another one.
+  function partyChip(s) {
+    if (!s) return `<a class="party-chip" href="index.html?login=1" title="Log in to use parties"><span class="dot" id="party-dot"></span><span class="chip-label">Log in</span></a>`;
+    const list = s.parties || [];
+    if (!list.length) return `<a class="party-chip" href="party.html" title="You're not in a party"><span class="dot" id="party-dot"></span><span class="chip-label">No party</span></a>`;
+    return `
+      <div class="party-switch">
+        <button type="button" class="party-chip" id="party-chip" aria-haspopup="true" aria-expanded="false" title="Switch party">
+          <span class="dot" id="party-dot"></span><span class="chip-label">${esc(s.partyName || 'Party')}</span><span class="chip-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="party-menu" id="party-menu" hidden>
+          ${list.map((p) => `<button type="button" class="party-menu-item ${p.code === s.party ? 'is-current' : ''}" data-switch="${esc(p.code)}">${esc(p.name)}</button>`).join('')}
+          <a class="party-menu-item more" href="party.html">Manage parties →</a>
+        </div>
+      </div>`;
+  }
+
+  function bindPartyChip(el) {
+    const chip = el.querySelector('#party-chip');
+    if (!chip) return;
+    const menu = el.querySelector('#party-menu');
+    const show = (on) => { menu.hidden = !on; chip.setAttribute('aria-expanded', String(on)); };
+    chip.addEventListener('click', (e) => { e.stopPropagation(); show(menu.hidden); });
+    document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target)) show(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') show(false); });
+    menu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-switch]');
+      if (!b) return;
+      const s = session();
+      const p = (s.parties || []).find((x) => x.code === b.dataset.switch);
+      if (p && p.code !== s.party) { setSession({ ...s, party: p.code, partyName: p.name }); location.reload(); } else show(false);
+    });
+  }
+
   function renderNav() {
     const el = $('sitenav');
     if (!el) return;
     const page = el.dataset.page;
-    const party = partyInfo();
     el.innerHTML = `
       <a class="site-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><img class="brand-shroom" src="${asset('app/mushroom.png')}" alt=""><span>◆</span></span><span>MapleTools</span></a>
       <nav class="site-links" aria-label="Tools">
         ${TOOLS.map((t) => `<a href="${t.href}" class="${t.id === page ? 'is-active' : ''}">${t.short
           ? `<span class="l-full">${esc(t.label)}</span><span class="l-short">${esc(t.short)}</span>` : esc(t.label)}</a>`).join('')}
       </nav>
-      <a class="party-chip" href="index.html#party" title="${party ? `Party code ${formatCode(party.code)}` : 'Not in a party'}">
-        <span class="dot" id="party-dot"></span><span class="chip-label">${esc(party ? party.name || 'Party' : 'No party')}</span>
-      </a>`;
+      ${partyChip(session())}`;
+    bindPartyChip(el);
 
     // A menu too wide for the screen scrolls: show the open tool, and fade the edges that have more.
     const links = el.querySelector('.site-links');
@@ -313,6 +347,22 @@ window.Site = (function () {
     window.addEventListener('resize', edges);
   }
 
+  // A notice at the top of the page (html; null removes it).
+  function banner(html) {
+    let el = $('site-banner');
+    const page = document.querySelector('main.page');
+    if (!html) { if (el) el.remove(); return; }
+    if (!page) return;
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'site-banner';
+      el.className = 'site-banner';
+      el.setAttribute('role', 'status');
+      page.prepend(el);
+    }
+    el.innerHTML = html;
+  }
+
   // 'live' | 'offline' | 'connecting' | 'local'
   function setPartyStatus(status) {
     const dot = $('party-dot');
@@ -323,7 +373,7 @@ window.Site = (function () {
   document.addEventListener('DOMContentLoaded', renderNav);
 
   return {
-    TOOLS, $, esc, asset, readJSON, writeJSON, partyInfo, setPartyInfo, uid, loadScript, toast, combo, formatCode, formatCp,
-    formatNumber, formatMeso, classInfo, SYMBOLS, symbolTotals, force, byCharOrder, reorderButtons, orderUpdates, powerLabel, classFromJob, worldName, renderNav, setPartyStatus,
+    TOOLS, $, esc, asset, readJSON, writeJSON, session, setSession, uid, loadScript, toast, combo, formatCode, formatCp,
+    formatNumber, formatMeso, classInfo, SYMBOLS, symbolTotals, force, byCharOrder, reorderButtons, orderUpdates, powerLabel, classFromJob, worldName, renderNav, setPartyStatus, banner,
   };
 })();

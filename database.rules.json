@@ -1,9 +1,32 @@
 {
   "rules": {
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid"
+      }
+    },
     "parties": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
       "$code": {
         ".read": "$code.length >= 10",
         ".write": "$code.length >= 10"
+      }
+    },
+    "accounts": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$id": {
+        ".read": "$id.length >= 12",
+        ".write": "$id.length >= 12"
+      }
+    },
+    "logins": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$key": {
+        ".read": "$key.length >= 24",
+        ".write": "$key.length >= 24"
       }
     }
   }

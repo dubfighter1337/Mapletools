@@ -1,0 +1,24 @@
+/* Party page (cards and blocks come from roster.css). */
+.page-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.page-tools[hidden] { display: none !important; }
+.party-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: -4px 0 16px; }
+.party-tabs[hidden] { display: none !important; }
+.party-tab {
+  padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel);
+  color: var(--muted); font: inherit; font-weight: 600; cursor: pointer;
+}
+.party-tab:hover { color: var(--text); border-color: var(--accent); }
+.party-tab.is-active { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+
+.pp-empty { max-width: 560px; }
+.pp-empty h2 { margin: 0 0 6px; font-size: 18px; }
+.pp-note { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
+
+.pp-tag {
+  display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 6px; font-size: 11px; font-weight: 600;
+  color: var(--muted); background: var(--panel-2); border: 1px solid var(--line); vertical-align: 1px;
+}
+.pp-tag.you { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.pp-tag.old { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
+.member-list .link-btn.danger { color: var(--danger); margin-left: 6px; }
+.head-tools a.small { font-size: 12px; }

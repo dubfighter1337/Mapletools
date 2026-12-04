@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin · MapleTools</title>
+  <link rel="icon" type="image/png" href="app/mushroom.png?v=2612040148">
+  <link rel="stylesheet" href="app/site.css?v=2612040148">
+  <link rel="stylesheet" href="app/admin.css?v=2612040148">
+</head>
+<body>
+  <header class="sitenav" id="sitenav" data-page="admin"></header>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <h1>Admin</h1>
+        <p id="admin-sub">Every party and every login on MapleTools.</p>
+      </div>
+      <div class="admin-tools" id="admin-tools" hidden>
+        <input id="admin-search" type="search" placeholder="Search parties and people…" aria-label="Search">
+        <button type="button" class="btn" id="admin-refresh">Refresh</button>
+        <button type="button" class="btn ghost" id="admin-signout">Sign out</button>
+      </div>
+    </div>
+    <div id="admin-body"><p class="muted">Loading…</p></div>
+  </main>
+
+  <dialog id="admin-dialog" class="dialog">
+    <form id="admin-form" method="dialog"></form>
+  </dialog>
+
+  <script src="app/registry.js?v=2612040148"></script>
+  <script src="app/site.js?v=2612040148"></script>
+  <script src="app/config.js?v=2612040148"></script>
+  <script src="app/party.js?v=2612040148"></script>
+  <script src="app/admin.js?v=2612040148"></script>
+</body>
+</html>

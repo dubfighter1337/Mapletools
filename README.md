@@ -4,7 +4,8 @@ Tools for a MapleStory party, live at https://dubfighter1337.github.io/Mapletool
 
 | Page | What it does |
 |---|---|
-| **Characters** (`index.html`, start page) | The party roster: add a character by name (NA/EU), with picture, level, class, combat power or HEXA converted, and all Arcane/Sacred/Grand Sacred symbols. Create or join a party here. |
+| **Characters** (`index.html`, start page) | Your characters: add one by name (NA/EU), with picture, level, class, combat power or HEXA converted, and all Arcane/Sacred/Grand Sacred symbols. Your login (name + PIN) is here. |
+| **Party** (`party.html`) | The parties you're in (you can be in several): everyone's characters, the code to invite people, members. Create or join a party here. |
 | **HEXA Planner** (`hexa.html`) | Talent-calculator style 6th job planner: what to level next, what it costs, how many days of fragments. |
 | **Boss Schedule** (`bosses.html`) | Boss groups with their members, ticked off when done; resets weekly (Thursday 00:00 UTC) or monthly (Black Mage, 1st of the month). |
 | **Boss Planner** (`planner.html`) | Per character: the weekly bosses, crystals (14 per character, 180 per world) and mesos. Ticking a schedule group ticks its bosses here. |
@@ -16,21 +17,50 @@ The menu on every page comes from `TOOLS` in `app/site.js`; add a new tool there
 `app/mushroom.png`, made from a MapleStory mushroom picture by `tools/make-logo.ps1` (recolours it to the
 site's teal).
 
-## Parties (live sharing)
+## Logins and parties
 
-On the Characters page you can **create a party** (you get a code like `ABCDE-FGHJK`) or **join** one with a
-code or invite link. Everyone in the party sees the same roster and boss schedule, updated live. Everyone
-sees all characters but only edits their own (enforced by the page, not by the server, which is fine for a
-friends' group). Joining on a second device: pick "I'm <your name>" when joining.
+**Logins.** On the Characters page you make a login with a **name and PIN** (the main character's name works
+well). Your characters, their Boss Planner and Dailies picks and your Event ticks live in your login, so they're
+the same on every device and in every party you're in: you only update them once. Log in on another device with
+the same name and PIN, or scan **Show QR code** (a login link, `index.html?login=<key>`). Logged out, the site
+still works, but only in that browser.
 
-Without a party, the roster and schedule are kept in your own browser only.
+The name + PIN is turned into a key (`logins/<SHA-256 of name and PIN>`), so it's as safe as the PIN: fine for
+this site, not for real secrets. Logins are kept separate from the data on purpose, so Google or email login can be
+added later as another way to reach the same account.
 
-Party data lives in a free Firebase Realtime Database (project `mapletools-69cbe`). The site's Firebase
-config is in `app/config.js` (public by design). The database rules are in `database.rules.json`:
-anyone who knows a party's code can read and write that party, and nobody can list parties. To change
-them, paste the file into Firebase console → Realtime Database → Rules → Publish.
+**Parties.** On the **Party** page (`party.html`) you **create** a party (you get a code like `ABCDE-FGHJK`) or
+**join** one with a code or invite link (`party.html?join=CODE`). You can be in several parties: the Party page
+has a tab per party, and the chip at the top right of every page switches the party the Boss Schedule, Planner,
+Dailies and Event show. Each party shows everyone's characters; the boss schedule, presets and custom dailies
+belong to the party. People only see the parties they're in.
 
-The HEXA Planner is personal: its levels stay in your browser and are not shared with the party.
+Whoever made a party is its **leader**: they can rename it, remove people and delete it (if they leave, the next
+one in becomes leader). Anyone can leave. Clean-up, automatic:
+- the last one to leave deletes the party;
+- a party with one person in it is deleted after **10 days**; the last 3 days every page shows a warning. That
+  person keeps their characters, and the party's boss groups move to their own (no party) view.
+
+**From before logins.** Old parties carry over as they are. The first time someone opens the new site in a browser
+that was in a party, they become a login (their characters, picks and ticks move from the party into it) and
+the Characters page asks them to pick a name and PIN. Someone whose browser forgot them can join the party with
+its code and pick "I'm <name>" to take over their old player. Until then, old-style players show in the party as
+"not logged in yet" with their characters, and nothing of theirs is lost when a party is deleted.
+
+**Admin.** `admin.html` (not in the menu): sign in with Google to see every party and every login, rename or
+delete parties, remove people from a party, rename people, **Reset PIN** (for someone who forgot it) and delete
+a login. Opening it also runs the clean-up above. Only Google accounts listed in the database under
+`admins/<Google user id>: true` get in; the page shows your id when you're not on the list yet.
+
+**Firebase** (project `mapletools-69cbe`, free plan). The site's config is in `app/config.js` (public by design).
+Data: `logins/<key>` (which account, which parties), `accounts/<id>` (profile, characters, picks, ticks) and
+`parties/<code>` (name, leader, members, schedule). The rules in `database.rules.json`: codes, account ids and
+login keys are the secrets, so nothing can be listed, except by an admin. To change them, paste the file into
+Firebase console → Realtime Database → Rules → Publish. Google sign-in for the admin page is switched on under
+Authentication → Sign-in method, with `dubfighter1337.github.io` under Authentication → Settings → Authorized
+domains.
+
+The HEXA Planner is personal: its levels stay in your browser.
 
 ### Order and layout
 
@@ -41,14 +71,13 @@ cards into rows (and add empty spots) so the board looks like the party wants; t
 
 ### Your devices and backup
 
-The **Your devices** card on the Characters page (`app/devices.js`):
-- **Show QR code / Copy link**: a link with your party code and player id (`index.html?device=CODE.PLAYERID`).
-  Scanning it on a phone opens MapleTools as you in your party, so phone and PC stay in sync. Without a party,
-  **Sync with my phone** first makes a party of your own (with your characters in it) and then shows the code.
+The **You** and **Your devices** cards on the Characters page (`app/account.js`):
+- **Log in / Make a login / Change PIN / Log out**.
+- **Show QR code / Copy login link**: scanning it on a phone logs it in as you. Old device links from before
+  logins (`index.html?device=CODE.PLAYERID`) still work once: they move that player over like above.
 - **Copy backup / Restore backup**: your characters with their Boss Planner and Dailies picks, your custom
-  tasks and presets, and your Event ticks, as one piece of text (`MT1.` + compressed JSON). Restoring makes them yours in the
-  current party or on this device; a character with the same name is replaced instead of duplicated.
-
+  tasks and presets, and your Event ticks, as one piece of text (`MT1.` + compressed JSON). Restoring makes them
+  yours in your login or in this browser; a character with the same name is replaced instead of duplicated.
 ## Characters
 
 Type a name, pick NA or EU and press **+**. The character's level, class, world and picture come from
@@ -322,11 +351,14 @@ bosses.html           Boss Schedule
 planner.html          Boss Planner
 dailies.html          Dailies
 app/site.js, site.css    shared menu, helpers and styles
-app/party.js          party data (local, or live via Firebase)
+app/party.js          logins, accounts and parties (local, or live via Firebase): the doc every page reads
+party.html            Party page (app/partypage.js, partypage.css)
+admin.html            admin page, Google sign-in (app/admin.js, admin.css)
 app/bossing.js        boss helpers shared by the schedule and planner (resets, which bosses a group clears)
 app/config.js         Firebase config + character lookup relay URL
 app/roster.*, hexa.*, bosses.*, planner.*, dailies.*, event.*   one script + stylesheet per page
-app/devices.js        Characters page: QR code / device link and backup
+app/account.js        Characters page: login, QR code / login link and backup
+app/charcard.js       the character card (Characters and Party pages)
 app/arrange.js        drag and drop for Reorder (characters) and Arrange (schedule layout)
 app/tracker.css       character cards shared by the Boss Planner and Dailies
 app/mushroom.png      logo and tab icon (tools/make-logo.ps1)

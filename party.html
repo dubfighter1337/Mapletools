@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Party · MapleTools</title>
+  <link rel="icon" type="image/png" href="app/mushroom.png?v=2612040148">
+  <link rel="stylesheet" href="app/site.css?v=2612040148">
+  <link rel="stylesheet" href="app/roster.css?v=2612040148">
+  <link rel="stylesheet" href="app/partypage.css?v=2612040148">
+</head>
+<body>
+  <header class="sitenav" id="sitenav" data-page="party"></header>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <h1 id="party-title">Party</h1>
+        <p id="party-sub"></p>
+      </div>
+      <div class="page-tools" id="party-tools" hidden>
+        <button type="button" class="btn" data-pp="join">Join party</button>
+        <button type="button" class="btn primary" data-pp="create">Create party</button>
+      </div>
+    </div>
+    <nav id="party-tabs" class="party-tabs" aria-label="Your parties" hidden></nav>
+    <div id="party-warning"></div>
+    <div id="party-body"></div>
+  </main>
+
+  <dialog id="pp-dialog" class="dialog">
+    <form id="pp-form" method="dialog"></form>
+  </dialog>
+
+  <script src="app/registry.js?v=2612040148"></script>
+  <script src="app/site.js?v=2612040148"></script>
+  <script src="data/classes/index.js?v=2612040148"></script>
+  <script src="app/config.js?v=2612040148"></script>
+  <script src="app/party.js?v=2612040148"></script>
+  <script src="app/charcard.js?v=2612040148"></script>
+  <script src="app/partypage.js?v=2612040148"></script>
+</body>
+</html>

@@ -100,6 +100,28 @@ a { color: var(--accent); }
   font-size: 13px; max-width: 220px; overflow: hidden; text-overflow: ellipsis;
 }
 .party-chip:hover { border-color: var(--accent); }
+button.party-chip { font: inherit; font-size: 13px; cursor: pointer; }
+.chip-caret { color: var(--muted); font-size: 11px; }
+.party-switch { position: relative; flex: none; }
+.party-menu {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 40; min-width: 200px; max-width: 280px;
+  padding: 4px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column;
+}
+.party-menu[hidden] { display: none !important; }
+.party-menu-item {
+  display: block; width: 100%; text-align: left; padding: 8px 10px; border: 0; border-radius: 7px; background: none;
+  color: var(--text); font: inherit; font-size: 14px; cursor: pointer; text-decoration: none;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.party-menu-item:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.party-menu-item.is-current { font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+.party-menu-item.more { color: var(--muted); border-top: 1px solid var(--line); border-radius: 0 0 7px 7px; margin-top: 2px; }
+.site-banner {
+  margin: 0 0 16px; padding: 10px 14px; border-radius: 10px; font-size: 14px;
+  background: color-mix(in srgb, var(--warn, #e0a83a) 16%, var(--panel)); border: 1px solid color-mix(in srgb, var(--warn, #e0a83a) 55%, var(--line));
+}
+.site-banner a { color: inherit; font-weight: 700; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
 .dot.is-live { background: var(--good); box-shadow: 0 0 8px var(--good); }
 .dot.is-off { background: var(--danger); }

@@ -5,17 +5,8 @@
   const CATEGORY_ORDER = ['Warrior', 'Mage', 'Archer', 'Thief', 'Pirate'];
   const REGION_KEY = 'mapletools-region';
 
-  // Rows on each character card. To show another stat: add a row here and a field in the dialog
-  // (index.html + readForm/fillForm below).
-  const CARD_ROWS = [
-    { label: 'Combat power', value: (c) => Site.formatCp(c.cp) },
-    { label: 'HEXA converted', value: (c) => Site.formatNumber(c.conv) },
-    { label: 'Arcane (ARC)', value: (c) => Site.formatNumber(Site.force(c).ARC), title: (c) => symbolTitle(c, 'ARC') },
-    { label: 'Sacred (SAC)', value: (c) => Site.formatNumber(Site.force(c).SAC), title: (c) => symbolTitle(c, 'SAC') },
-  ];
-
+  // Card rows: app/charcard.js. A new stat there also needs a field in the dialog (index.html + saveChar below).
   let doc = null;
-  let status = 'local';
   let editingId = null;   // character open in the dialog (null = new)
   let lookedUp = null;    // lookup result for the character being added/refreshed
   let region = Site.readJSON(REGION_KEY, 'eu');
@@ -43,126 +34,29 @@
       .sort(Site.byCharOrder);
   }
 
-  function playerOrder() {
-    const ids = new Set(Object.keys(doc.players));
-    Object.values(doc.characters).forEach((c) => ids.add(c.owner));
-    return [...ids].sort((a, b) => {
-      if (a === myId()) return -1;
-      if (b === myId()) return 1;
-      return playerName(a).localeCompare(playerName(b));
-    });
-  }
+  const charCard = (c, mine) => CharCard.html(c, { mine, grip: mine && arranging });
+  const art = CharCard.art;
 
-  const playerName = (pid) => (doc.players[pid] && doc.players[pid].name) || 'Unknown player';
-
-  function symbolTitle(c, stat) {
-    const bonus = Number((c.bonus || {})[stat.toLowerCase()]) || 0;
-    return [...Site.SYMBOLS.filter((s) => s.stat === stat)
-      .flatMap((s) => s.names.map((n, i) => `${n}: Lv ${((c.sym || {})[s.key] || [])[i] || 0}`)),
-    ...(bonus ? [`Bonus: +${bonus}`] : [])].join('\n');
-  }
-
-  function art(c, cls) {
-    if (c.img) return `<img class="char-avatar" src="${esc(c.img)}" alt="" loading="lazy">`;
-    return cls && cls.icon ? `<img class="class-emblem big" src="${esc(cls.icon)}" alt="">` : '<span class="class-emblem big"></span>';
-  }
-
-  function charCard(c, mine) {
-    const cls = Site.classInfo(c.cls);
-    const place = [Site.worldName(c.world), c.region ? c.region.toUpperCase() : ''].filter(Boolean).join(' · ');
-    return `
-      <article class="char-card arr-item" data-key="${esc(c.id)}">${mine && arranging ? Arrange.grip : ''}
-        <div class="char-art">${art(c, cls)}</div>
-        <strong class="char-name" title="${esc(c.name)}">${esc(c.name)}</strong>
-        <div class="char-tags">
-          ${c.level ? `<span class="lv">Lv ${esc(c.level)}</span>` : ''}
-          <span>${esc(cls ? cls.name : 'Class not set')}</span>
-        </div>
-        <div class="char-world">${esc(place)}</div>
-        <dl class="char-stats">
-          ${CARD_ROWS.map((r) => {
-            const v = r.value(c);
-            return `<div${r.title ? ` title="${esc(r.title(c))}"` : ''}><dt>${esc(r.label)}</dt><dd>${v ? esc(v) : '<span class="muted">—</span>'}</dd></div>`;
-          }).join('')}
-        </dl>
-        <div class="char-actions">
-          ${cls ? `<a class="btn ghost" href="hexa.html?class=${encodeURIComponent(cls.id)}" title="Open this class in the HEXA Planner">HEXA</a>` : ''}
-          ${mine ? `<button class="btn ghost" data-edit="${esc(c.id)}">Edit</button>` : ''}
-          ${mine && window.LOOKUP_URL ? `<button class="btn ghost" data-refresh="${esc(c.id)}" title="Update level, class and picture from the rankings">↻</button>` : ''}
-        </div>
-      </article>`;
-  }
-
+  // Only your own characters here: everyone's are on the Party page.
   function renderRoster() {
-    const pids = playerOrder();
-    const total = Object.keys(doc.characters).length;
-    $('roster-sub').textContent = Party.inParty
-      ? `${total} character${total === 1 ? '' : 's'} from ${pids.length} player${pids.length === 1 ? '' : 's'} in ${doc.meta.name || 'your party'}.`
-      : 'Only on this device. Create or join a party to share them.';
-    $('roster').innerHTML = pids.map((pid) => {
-      const mine = pid === myId();
-      const chars = charsOf(pid);
-      if (!mine && !chars.length) return '';
-      return `
-        <section class="player-block ${mine ? 'is-me' : ''} ${mine && arranging ? 'is-arranging' : ''}">
-          <header class="player-head">
-            <h2>${esc(Party.inParty ? playerName(pid) : 'My characters')}${mine && Party.inParty ? '<span class="you">you</span>' : ''}</h2>
-            <div class="head-tools"><span>${chars.length} character${chars.length === 1 ? '' : 's'}</span>${mine ? Site.reorderButtons(arranging, chars.length) : ''}</div>
-          </header>
-          ${chars.length
-            ? `<div class="char-grid arr-row">${chars.map((c) => charCard(c, mine)).join('')}</div>`
-            : '<p class="empty">No characters yet. Type a character name above and press <b>+</b>.</p>'}
-        </section>`;
-    }).join('');
+    const chars = charsOf(myId());
+    $('roster-sub').textContent = Party.loggedIn
+      ? 'Your characters. They show up in every party you\'re in, so you only update them here.'
+      : 'Only in this browser. Make a login (on the right) to keep them safe and use parties.';
+    $('roster').innerHTML = `
+      <section class="player-block is-me ${arranging ? 'is-arranging' : ''}">
+        <header class="player-head">
+          <h2>My characters</h2>
+          <div class="head-tools"><span>${chars.length} character${chars.length === 1 ? '' : 's'}</span>${Site.reorderButtons(arranging, chars.length)}</div>
+        </header>
+        ${chars.length
+          ? `<div class="char-grid arr-row">${chars.map((c) => charCard(c, true)).join('')}</div>`
+          : '<p class="empty">No characters yet. Type a character name above and press <b>+</b>.</p>'}
+      </section>`;
   }
 
   function renderRegion() {
     document.querySelectorAll('[data-region]').forEach((b) => b.classList.toggle('is-active', b.dataset.region === region));
-  }
-
-  // ------------------------------------------------------------ party card
-
-  const STATUS_TEXT = {
-    live: 'Live: changes show up for everyone instantly',
-    connecting: 'Connecting…',
-    offline: 'Offline: reconnecting, changes will sync when back',
-    error: 'Can\'t reach the party right now',
-  };
-
-  function renderParty() {
-    const el = $('party');
-    if (!Party.inParty) {
-      const ready = Party.configured();
-      el.innerHTML = `
-        <h2 class="card-title">Party</h2>
-        <p class="muted">You're not in a party. Characters you add stay on this device.</p>
-        <p class="muted small">In a party, everyone with the code sees the same roster and boss schedule, live.</p>
-        <div class="btn-row">
-          <button class="btn primary" data-party="create" ${ready ? '' : 'disabled'}>Create party</button>
-          <button class="btn" data-party="join" ${ready ? '' : 'disabled'}>Join party</button>
-        </div>
-        ${ready ? '' : '<p class="note">Party sync isn\'t switched on for this site yet.</p>'}`;
-      return;
-    }
-    const p = Site.partyInfo();
-    const members = playerOrder().map((pid) => `
-      <li><span>${esc(playerName(pid))}${pid === myId() ? ' <span class="muted">(you)</span>' : ''}</span>
-          <span>${charsOf(pid).length} char${charsOf(pid).length === 1 ? '' : 's'}</span></li>`).join('');
-    el.innerHTML = `
-      <h2 class="card-title">Party <button class="link-btn" data-party="rename">Rename</button></h2>
-      <h3 class="party-name">${esc(doc.meta.name || p.name || 'Party')}</h3>
-      <div class="party-code">
-        <code>${esc(Site.formatCode(p.code))}</code>
-        <span class="btn-row" style="margin:0">
-          <button class="btn small" data-party="copy-code">Copy code</button>
-          <button class="btn small" data-party="copy-link">Copy invite link</button>
-        </span>
-      </div>
-      <p class="status-line"><span class="dot ${status === 'live' ? 'is-live' : status === 'offline' || status === 'error' ? 'is-off' : ''}"></span>${STATUS_TEXT[status] || ''}</p>
-      <p class="small">You are <b>${esc(playerName(myId()))}</b> <button class="link-btn" data-party="rename-me">Change name</button></p>
-      <h2 class="card-title" style="margin-top:12px">Members</h2>
-      <ul class="member-list">${members}</ul>
-      <div class="btn-row"><button class="btn ghost small danger" data-party="leave">Leave party</button></div>`;
   }
 
   function renderTools() {
@@ -172,7 +66,6 @@
 
   function render() {
     renderRoster();
-    renderParty();
   }
 
   // ------------------------------------------------------------ adding by name
@@ -352,125 +245,6 @@
     $('char-dialog').close();
   }
 
-  // ------------------------------------------------------------ party dialog (create / join)
-
-  function openCreate() {
-    const local = Party.localCount();
-    $('party-form').innerHTML = `
-      <h2>Create a party</h2>
-      <div class="fields">
-        <label class="field span-2"><span>Party name</span><input id="pf-party" type="text" maxlength="30" required placeholder="e.g. Rexx's bossing crew"></label>
-        <label class="field span-2"><span>Your name</span><input id="pf-me" type="text" maxlength="20" required placeholder="How the party sees you"></label>
-      </div>
-      ${local ? `<label class="check"><input id="pf-bring" type="checkbox" checked> Bring my ${local} character${local === 1 ? '' : 's'} (and boss groups) from this device</label>` : ''}
-      <p class="form-error" id="pf-error" hidden></p>
-      <div class="dialog-actions"><span class="spacer"></span>
-        <button type="button" class="btn ghost" data-close>Cancel</button>
-        <button type="submit" class="btn primary">Create</button></div>`;
-    $('party-form').onsubmit = async (e) => {
-      e.preventDefault();
-      try {
-        busy(true);
-        await Party.create($('pf-party').value.trim(), $('pf-me').value.trim(), !!($('pf-bring') && $('pf-bring').checked));
-        location.reload();
-      } catch (err) { showError(err); }
-    };
-    $('party-dialog').showModal();
-    $('pf-party').focus();
-  }
-
-  function openJoin(prefill) {
-    $('party-form').innerHTML = `
-      <h2>Join a party</h2>
-      <div class="fields">
-        <label class="field span-2"><span>Party code</span><input id="pf-code" type="text" maxlength="12" required placeholder="ABCDE-FGHJK" autocomplete="off" style="text-transform:uppercase;letter-spacing:1px"></label>
-      </div>
-      <div id="pf-step2"></div>
-      <p class="form-error" id="pf-error" hidden></p>
-      <div class="dialog-actions"><span class="spacer"></span>
-        <button type="button" class="btn ghost" data-close>Cancel</button>
-        <button type="submit" class="btn primary" id="pf-submit">Find party</button></div>`;
-    let found = null;
-    $('party-form').onsubmit = async (e) => {
-      e.preventDefault();
-      try {
-        busy(true);
-        if (!found) {
-          found = await Party.peek($('pf-code').value);
-          busy(false);
-          if (!found) { found = null; return showError(new Error('No party with that code. Check for typos.')); }
-          showWho(found);
-          return;
-        }
-        const pick = (document.querySelector('input[name="pf-who"]:checked') || {}).value;
-        if (!pick) { busy(false); return showError(new Error('Pick who you are.')); }
-        const newName = pick === '__new' ? $('pf-new').value.trim() : '';
-        if (pick === '__new' && !newName) { busy(false); return showError(new Error('Type your name.')); }
-        await Party.join($('pf-code').value, {
-          playerId: pick === '__new' ? null : pick,
-          newName,
-          bringLocal: !!($('pf-bring') && $('pf-bring').checked),
-        });
-        location.href = 'index.html';
-      } catch (err) { showError(err); }
-    };
-    $('pf-code').addEventListener('input', () => { found = null; $('pf-step2').innerHTML = ''; $('pf-submit').textContent = 'Find party'; });
-    $('party-dialog').showModal();
-    if (prefill) { $('pf-code').value = Site.formatCode(Party.cleanCode(prefill)); $('party-form').requestSubmit(); }
-    else $('pf-code').focus();
-  }
-
-  function showWho(party) {
-    const local = Party.localCount();
-    const players = Object.entries(party.players).sort((a, b) => a[1].name.localeCompare(b[1].name));
-    $('pf-step2').innerHTML = `
-      <p><b>${esc(party.meta.name)}</b>. Who are you?</p>
-      <div class="choice-list">
-        ${players.map(([pid, p]) => `<label class="choice"><input type="radio" name="pf-who" value="${esc(pid)}"> I'm ${esc(p.name)} (on another device)</label>`).join('')}
-        <label class="choice"><input type="radio" name="pf-who" value="__new" ${players.length ? '' : 'checked'}> I'm new: <input id="pf-new" type="text" maxlength="20" placeholder="Your name"></label>
-      </div>
-      ${local ? `<label class="check"><input id="pf-bring" type="checkbox" checked> If I'm new, bring my ${local} character${local === 1 ? '' : 's'} from this device</label>` : ''}`;
-    $('pf-new').addEventListener('focus', () => { document.querySelector('input[name="pf-who"][value="__new"]').checked = true; });
-    $('pf-submit').textContent = 'Join';
-  }
-
-  function busy(on) {
-    const btn = $('party-form').querySelector('button[type=submit]');
-    if (btn) btn.disabled = on;
-    if (on) $('pf-error').hidden = true;
-  }
-  function showError(err) {
-    busy(false);
-    $('pf-error').textContent = err.message || String(err);
-    $('pf-error').hidden = false;
-  }
-
-  async function copy(text, label) {
-    try { await navigator.clipboard.writeText(text); Site.toast(`${label} copied`); }
-    catch (e) { prompt(`Copy the ${label.toLowerCase()}:`, text); }
-  }
-
-  function partyAction(action) {
-    const p = Site.partyInfo();
-    if (action === 'create') return openCreate();
-    if (action === 'join') return openJoin();
-    if (action === 'copy-code') return copy(Site.formatCode(p.code), 'Code');
-    if (action === 'copy-link') return copy(`${location.origin}${location.pathname}?join=${p.code}`, 'Invite link');
-    if (action === 'rename') {
-      const name = prompt('Party name:', doc.meta.name || '');
-      if (name && name.trim()) Party.update({ 'meta/name': name.trim().slice(0, 30) });
-    }
-    if (action === 'rename-me') {
-      const name = prompt('Your name in this party:', playerName(myId()));
-      if (name && name.trim()) Party.update({ [`players/${myId()}/name`]: name.trim().slice(0, 20) });
-    }
-    if (action === 'leave') {
-      if (!confirm('Leave this party on this device? Your characters stay in the party; you can rejoin with the code.')) return;
-      Party.leave();
-      location.href = 'index.html';
-    }
-  }
-
   // ------------------------------------------------------------ boot
 
   function bind() {
@@ -500,10 +274,6 @@
       block: '.player-block', rows: '.char-grid', items: '.char-card',
       onDrop: (rows) => Party.update(Site.orderUpdates(charsOf(myId()).map((c) => c.id), rows[0])).catch((err) => Site.toast(err.message)),
     });
-    $('party').addEventListener('click', (e) => {
-      const b = e.target.closest('[data-party]');
-      if (b) partyAction(b.dataset.party);
-    });
     $('char-form').addEventListener('submit', saveChar);
     $('char-delete').addEventListener('click', deleteChar);
     $('char-class').addEventListener('change', () => { if (!$('char-art').querySelector('.char-avatar')) setArt('', $('char-class').value); });
@@ -526,13 +296,11 @@
   renderTools();
   renderRegion();
   bind();
-  Party.subscribe((d, s) => { doc = d; status = s; if (!Arrange.dragging) render(); });
-  Party.start();
-
+  // Invite links from before the Party page (index.html?join=CODE) go there now.
   const joinCode = new URLSearchParams(location.search).get('join');
-  if (joinCode && Party.inParty && Party.cleanCode(joinCode) !== Site.partyInfo().code) {
-    Site.toast('You\'re already in a party. Leave it first to join another one.');
-  } else if (joinCode && !Party.inParty && Party.configured()) {
-    openJoin(joinCode);
+  if (joinCode) location.replace(`party.html?join=${encodeURIComponent(joinCode)}`);
+  else {
+    Party.subscribe((d) => { doc = d; if (!Arrange.dragging) render(); });
+    Party.start();
   }
 })();
