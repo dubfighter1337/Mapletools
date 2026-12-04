@@ -20,5 +20,20 @@
 }
 .pp-tag.you { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
 .pp-tag.old { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
+/* Folding a player (or all of them): app/partypage.js */
+.pp-roster-tools { display: flex; justify-content: flex-end; margin: 0 0 10px; }
+.pp-fold {
+  display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer;
+  color: var(--text); font: inherit; text-align: left; min-width: 0;
+}
+.pp-fold:hover .pp-player { color: var(--accent); }
+.pp-player { font-size: 16px; font-weight: 700; }
+.pp-fold .you { color: var(--accent); font-size: 12px; font-weight: 600; }
+.pp-chev { color: var(--muted); font-size: 12px; width: 12px; transition: transform .15s; }
+.player-block.is-folded .pp-chev { transform: rotate(-90deg); }
+.player-block.is-folded { padding-top: 10px; padding-bottom: 10px; }
+.player-block.is-folded .player-head { margin-bottom: 0; align-items: center; }
+.pp-emblems { display: inline-flex; flex-wrap: wrap; gap: 3px; justify-content: flex-end; }
+.pp-emblems .class-emblem { width: 22px; height: 22px; padding: 2px; border-radius: 6px; }
 .member-list .link-btn.danger { color: var(--danger); margin-left: 6px; }
 .head-tools a.small { font-size: 12px; }

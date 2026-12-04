@@ -7,6 +7,7 @@
 
   const { $, esc } = Site;
   const PENDING_JOIN = 'mapletools-join';   // { code, name }: a join link opened while logged out
+  const FOLDS_KEY = 'mapletools-party-folds'; // { <party code>: { <playerId>: true } }: folded players, per party (this browser)
 
   let doc = null;
 
@@ -60,23 +61,48 @@
     return `<li><span>${esc(playerName(pid))} ${tags}</span><span>${plural(n, 'char')}${remove}</span></li>`;
   }
 
+  // Folding: a folded player shows one line (name, a small class icon per character); Collapse all folds
+  // everyone. Remembered per party in this browser.
+  const folds = () => (Site.readJSON(FOLDS_KEY, {})[Party.code] || {});
+  function setFolds(f) {
+    const all = Site.readJSON(FOLDS_KEY, {});
+    if (Object.keys(f).length) all[Party.code] = f; else delete all[Party.code];
+    Site.writeJSON(FOLDS_KEY, all);
+    render();
+  }
+
+  function emblems(chars) {
+    return `<span class="pp-emblems">${chars.map((c) => {
+      const cls = Site.classInfo(c.cls);
+      const title = `${c.name}${c.level ? ` · Lv ${c.level}` : ''}${cls ? ` · ${cls.name}` : ''}`;
+      return cls && cls.icon
+        ? `<img class="class-emblem" src="${esc(cls.icon)}" alt="" title="${esc(title)}">`
+        : `<span class="class-emblem" title="${esc(title)}"></span>`;
+    }).join('')}</span>`;
+  }
+
   function renderParty() {
     const p = Party.party;
     const leader = p.meta.leader;
     const pids = playerOrder();
     const total = Object.keys(doc.characters).length;
+    const f = folds();
+    const allFolded = pids.length > 0 && pids.every((pid) => f[pid]);
     $('party-title').textContent = p.meta.name || 'Party';
     $('party-sub').textContent = `${plural(pids.length, 'player')} with ${plural(total, 'character')}.`;
     const blocks = pids.map((pid) => {
       const mine = pid === me();
       const chars = charsOf(pid);
+      const folded = !!f[pid];
       return `
-        <section class="player-block ${mine ? 'is-me' : ''}">
+        <section class="player-block ${mine ? 'is-me' : ''} ${folded ? 'is-folded' : ''}">
           <header class="player-head">
-            <h2>${esc(playerName(pid))}${mine ? '<span class="you">you</span>' : ''}</h2>
-            <div class="head-tools"><span>${plural(chars.length, 'character')}</span>${mine ? '<a class="small" href="index.html">Edit on Characters →</a>' : ''}</div>
+            <button type="button" class="pp-fold" data-fold="${esc(pid)}" aria-expanded="${!folded}" title="${folded ? 'Show' : 'Hide'} ${esc(playerName(pid))}'s characters">
+              <span class="pp-chev" aria-hidden="true">▾</span><span class="pp-player">${esc(playerName(pid))}</span>${mine ? '<span class="you">you</span>' : ''}
+            </button>
+            <div class="head-tools">${folded && chars.length ? emblems(chars) : ''}<span>${plural(chars.length, 'character')}</span>${mine && !folded ? '<a class="small" href="index.html">Edit on Characters →</a>' : ''}</div>
           </header>
-          ${chars.length
+          ${folded ? '' : chars.length
             ? `<div class="char-grid">${chars.map((c) => CharCard.html(c)).join('')}</div>`
             : `<p class="empty">${mine ? 'No characters yet. Add them on the <a href="index.html">Characters</a> page.' : 'No characters yet.'}</p>`}
         </section>`;
@@ -84,7 +110,10 @@
     const lead = Party.isLeader();
     $('party-body').innerHTML = `
       <div class="roster-layout">
-        <section class="roster-main"><section class="roster">${blocks}</section></section>
+        <section class="roster-main">
+          <div class="pp-roster-tools"><button type="button" class="btn ghost small" data-pp="fold-all">${allFolded ? 'Expand all' : 'Collapse all'}</button></div>
+          <section class="roster">${blocks}</section>
+        </section>
         <aside class="roster-side">
           <section class="card">
             <h2 class="card-title">This party ${lead ? '<button type="button" class="link-btn" data-pp="rename">Rename</button>' : ''}</h2>
@@ -239,6 +268,11 @@
     const p = Party.party;
     const name = p && p.meta ? p.meta.name : 'this party';
     try {
+      if (action === 'fold-all') {
+        const pids = playerOrder();
+        const f = folds();
+        return setFolds(pids.every((pid) => f[pid]) ? {} : Object.fromEntries(pids.map((pid) => [pid, true])));
+      }
       if (action === 'create') return openCreate();
       if (action === 'join') return openJoin();
       if (action === 'copy-code') return copy(Site.formatCode(Party.code), 'Code');
@@ -266,6 +300,12 @@
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-pp]');
     if (b) return act(b.dataset.pp);
+    const fold = e.target.closest('[data-fold]');
+    if (fold) {
+      const f = { ...folds() };
+      if (f[fold.dataset.fold]) delete f[fold.dataset.fold]; else f[fold.dataset.fold] = true;
+      return setFolds(f);
+    }
     const sw = e.target.closest('#party-tabs [data-switch]');
     if (sw && sw.dataset.switch !== Party.code) { Party.switchTo(sw.dataset.switch); location.reload(); return; }
     const rm = e.target.closest('[data-remove]');
