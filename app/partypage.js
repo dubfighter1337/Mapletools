@@ -123,6 +123,7 @@
               <span class="btn-row" style="margin:0">
                 <button type="button" class="btn small" data-pp="copy-code">Copy code</button>
                 <button type="button" class="btn small" data-pp="copy-link">Copy invite link</button>
+                <button type="button" class="btn small primary" data-pp="qr">QR code</button>
               </span>
             </div>
             <p class="small muted">Anyone with the code can join, so share it only with people you want in.</p>
@@ -259,6 +260,48 @@
     $('pp-submit').textContent = 'Join';
   }
 
+  // The invite as a QR code: scanned with a phone camera it opens the join screen for this party. Save it
+  // as a picture (or Share it, on phones) to send it to a friend.
+  const QR_LIB = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
+  async function showInviteQr() {
+    const link = inviteLink(Party.code);
+    const name = Party.party.meta.name || 'the party';
+    const file = `MapleTools invite - ${name.replace(/[^\w ' -]/g, '').trim() || 'party'}.gif`;
+    $('pp-form').innerHTML = `
+      <h2>Invite to ${esc(name)}</h2>
+      <p class="small">Let a friend scan this with their phone's camera, or send it to them. It opens MapleTools on the
+        join screen for <b>${esc(name)}</b> (they make a login first if they don't have one yet).</p>
+      <div class="qr-box" id="pp-qr"><span class="muted small">Making the code…</span></div>
+      <div class="device-link"><input type="text" readonly value="${esc(link)}" aria-label="Invite link">
+        <button type="button" class="btn small" data-pp="copy-link">Copy link</button></div>
+      <div class="btn-row" id="pp-qr-actions" hidden>
+        <a class="btn small" id="pp-qr-save" download="${esc(file)}">Save picture</a>
+        <button type="button" class="btn small" id="pp-qr-share" hidden>Share</button>
+      </div>
+      <p class="note">Anyone with this code can join, so only send it to people you want in.</p>
+      <div class="dialog-actions"><span class="spacer"></span><button type="button" class="btn primary" data-close>Done</button></div>`;
+    $('pp-form').onsubmit = (e) => e.preventDefault();
+    if (!$('pp-dialog').open) $('pp-dialog').showModal();
+    try {
+      if (!window.qrcode) await Site.loadScript(QR_LIB);
+      const qr = window.qrcode(0, 'M');
+      qr.addData(link);
+      qr.make();
+      $('pp-qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true, alt: `QR code to join ${name}` });
+      const picture = qr.createDataURL(8, 4);
+      $('pp-qr-save').href = picture;
+      $('pp-qr-actions').hidden = false;
+      const blob = await (await fetch(picture)).blob();
+      const shareFile = new File([blob], file, { type: blob.type });
+      if (navigator.canShare && navigator.canShare({ files: [shareFile] })) {
+        $('pp-qr-share').hidden = false;
+        $('pp-qr-share').onclick = () => navigator.share({ files: [shareFile], title: `Join ${name} on MapleTools`, text: link }).catch(() => {});
+      }
+    } catch (e) {
+      $('pp-qr').innerHTML = '<span class="muted small">The QR code couldn\'t load. Send the invite link instead.</span>';
+    }
+  }
+
   async function copy(text, label) {
     try { await navigator.clipboard.writeText(text); Site.toast(`${label} copied`); }
     catch (e) { prompt(`Copy the ${label.toLowerCase()}:`, text); }
@@ -277,6 +320,7 @@
       if (action === 'join') return openJoin();
       if (action === 'copy-code') return copy(Site.formatCode(Party.code), 'Code');
       if (action === 'copy-link') return copy(inviteLink(Party.code), 'Invite link');
+      if (action === 'qr') return showInviteQr();
       if (action === 'rename') {
         const v = prompt('Party name:', name);
         if (v && v.trim()) await Party.update({ 'meta/name': v.trim().slice(0, 30) });
