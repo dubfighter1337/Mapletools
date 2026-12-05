@@ -183,7 +183,8 @@ Covers all 54 classes.
 
 All data lives in this folder (`data/`). The app never talks to Google Sheets or other sites.
 Metumtam's orders for 48 classes were calculated with KMS data, so some skills can be ahead of GMS;
-those classes say so under their name.
+those classes say so under their name. Their skill names are GMS names from the
+HEXA Matrix Progress Tracker sheet (see "GMS skill names" below).
 
 ### Using it
 
@@ -263,8 +264,29 @@ powershell -ExecutionPolicy Bypass -File tools\import-metumtam.ps1 -Only kain,la
 
 It skips `hoyoung`, `ren`, `erel`, `sia` and `wind_archer` (they have their own sources; change with `-Skip`), downloads
 icons it doesn't have yet, adds Sol Janus (not in Metumtam's orders), and treats each HEXA Stat step as
-"level that stat node to 20". Third skill nodes only have Korean names in Metumtam; they show as
-"Skill III" with the Korean name in the tooltip.
+"level that stat node to 20". Metumtam's names are KMS translations (third skill nodes only have a
+Korean name), so when it's done it runs `tools\import-names.ps1` (below) on the classes it wrote.
+
+### GMS skill names (HEXA Matrix Progress Tracker)
+
+The [HEXA Matrix Progress Tracker](https://docs.google.com/spreadsheets/d/1tAqL-CsoV73_lJHcJ6SJyDT9BRJaoW6k_Nb2e_P9jhk/edit)
+sheet has the GMS name of every node for every class: its **Full Class** tab has one row per class (the class
+box on its first page looks names up there). It has no upgrade order. For names, the order of sources is:
+a class's own tracker sheet (Hoyoung, Ren, Erel, Sia, Wind Archer) > this sheet > Metumtam. To refresh:
+
+```
+powershell -ExecutionPolicy Bypass -File tools\import-names.ps1
+powershell -ExecutionPolicy Bypass -File tools\import-names.ps1 -DryRun -Only kain,lara
+```
+
+Only names change (ids, icons, costs and orders stay, so saved levels too). Masteries and boosts are paired
+with the sheet's columns by position, because Metumtam's English names can be stale (Kinesis's
+"Psychic Tornado" is "Ultimate: Checkmate" now). Two exceptions: when every moved name matches exactly,
+it follows the names (Mo Xuan's boosts); and when the sheet groups skills differently (Kaiser's Inferno Breath
+and Wing Beat), those nodes keep their names. A node whose name lists several skills shows the first one under its
+icon. `-Fix` holds spelling fixes for the sheet ("Imortal" -> "Immortal"), and `-DryRun` prints the changes
+without writing them. Classes the sheet doesn't have yet (Lethe), and placeholders in it ("Skill 3", "TBD"),
+keep their old names.
 
 ### A better priority order from a tracker sheet
 
@@ -380,6 +402,7 @@ data/my-levels.js     your starting levels from your sheets (local only, not in 
 tools/import-class.ps1  sheet -> data importer
 tools/import-metumtam.ps1  Metumtam data.js -> the other 50 classes
 tools/import-order.ps1  tracker sheet's efficiency order -> a class's priority order (Wind Archer)
+tools/import-names.ps1  HEXA Matrix Progress Tracker -> GMS skill names for the Metumtam classes
 tools/fetch-icons.ps1   wiki -> skill icons
 tools/lib/              shared helpers (xlsx reader, class file writer)
 tools/serve.ps1       optional local web server (http://localhost:8765)
@@ -393,5 +416,5 @@ tools/fetch-wiki-icons.ps1  wiki -> boss and symbol icons (data/icons/bosses, da
 ## Credits
 
 Priority orders: MapleScouter, via Soushi's HEXA Matrix Tracker (Hoyoung, Ren), Metumtam by darealshekel
-(other classes) and "Vinny Prog" (Erel Light, Sia Astelle). Icons: MapleStory Wiki, Metumtam and the
-tracker sheets. Game names and art belong to Nexon.
+(other classes) and "Vinny Prog" (Erel Light, Sia Astelle). GMS skill names: the HEXA Matrix Progress
+Tracker sheet. Icons: MapleStory Wiki, Metumtam and the tracker sheets. Game names and art belong to Nexon.

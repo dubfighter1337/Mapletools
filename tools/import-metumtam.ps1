@@ -87,6 +87,7 @@ function Convert-Core($ClassId, $core) {
 
 $RoleOrder = @{ skill = 1; mastery = 2; boost = 3; common = 4; stat = 5; other = 6 }
 $count = 0
+$imported = New-Object System.Collections.Generic.List[string]
 foreach ($c in $data['classes']) {
   $id = "$($c['id'])"
   if ($Only -and $Only -notcontains $id) { continue }
@@ -121,6 +122,10 @@ foreach ($c in $data['classes']) {
     -Data @{ nodes = $nodes; orders = $orders; version = $version; note = $note } -From $Source -Tool 'tools/import-metumtam.ps1'
   Register-Class -Root $Root -Id $id
   $count++
+  $imported.Add($id)
   Write-Host ("  {0,-22} {1,2} nodes, {2} + {3} steps" -f $c['name'], $nodes.Count, $orders[0].steps.Count, $(if ($orders.Count -gt 1) { $orders[1].steps.Count } else { 0 }))
 }
 Write-Host "Imported $count classes."
+
+# GMS skill names from the HEXA tracker sheet beat Metumtam's KMS translations: put them back on what we just wrote.
+if ($imported.Count) { & (Join-Path $PSScriptRoot 'import-names.ps1') -Only $imported.ToArray() -Skip $Skip }
