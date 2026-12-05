@@ -4,9 +4,9 @@
   has one row per class and one column per node (the class box on its first page looks names up there).
   Only names change: node ids, icons, costs and priority orders stay, so saved levels and orders are untouched.
 
-  Which source wins for a class: its own tracker sheet (Hoyoung, Ren, Erel, Sia, Wind Archer: -Skip) >
-  this sheet > MapleScouter/Metumtam (KMS translations, "Skill III" placeholders). The sheet has no upgrade
-  order, so priority orders still come from MapleScouter for these classes.
+  Which source wins for a class's names: its own tracker sheet (Hoyoung, Ren, Erel, Sia: -Skip) > this sheet >
+  MapleScouter/Metumtam (KMS translations, "Skill III" placeholders). The sheet has no upgrade order, so
+  priority orders still come from MapleScouter, or a tracker sheet's order (Wind Archer, tools/import-order.ps1).
   tools\import-metumtam.ps1 runs this script after every import, so a Metumtam refresh keeps the GMS names.
 
 .EXAMPLE
@@ -21,16 +21,22 @@ param(
   [string]$Sheet = 'Full Class',
   # Class ids to do (default: every class in the sheet minus -Skip).
   [string[]]$Only,
-  # Classes whose own tracker sheet comes first.
-  [string[]]$Skip = @('hoyoung', 'ren', 'erel', 'sia', 'wind_archer'),
+  # Classes whose names come from their own tracker sheet. (Wind Archer's own sheet only gives its order,
+  # tools/import-order.ps1, so its names come from here like the rest.)
+  [string[]]$Skip = @('hoyoung', 'ren', 'erel', 'sia'),
   # Sheet class name -> class id, for names that don't match the class's name in MapleTools.
   [hashtable]$ClassMap = @{ 'Arch Mage IL' = 'arch_mage_ice_lightning'; 'Arch Mage FP' = 'arch_mage_fire_poison' },
-  # Spelling fixes for the sheet's names (whole words or phrases, case-sensitive).
+  # Spelling fixes for the sheet's names (whole words or phrases, case-sensitive). The sheet is a GMS sheet, so
+  # its names are the GMS names: only fix spelling here, not wording.
   [hashtable]$Fix = @{
     'Imortal' = 'Immortal'; 'Barraage' = 'Barrage'; 'Sprit' = 'Spirit'; 'Cystalline' = 'Crystalline'
     'Expance' = 'Expanse'; 'Spining' = 'Spinning'; 'Power Stump' = 'Power Stomp'; 'Might Mjolnir' = 'Mighty Mjolnir'
-    'Death Blessing' = "Death's Blessing"; 'Mana Overload' = 'Overload Mana'
+    'Death Blessing' = "Death's Blessing"
   },
+  # '<class id>.<node id>' -> name, where the sheet puts a skill on the wrong node. Kaiser: the sheet swaps
+  # Inferno Breath and Stone Dragon between Mastery 3 and 4; the game data (the Korean names) has Inferno Breath
+  # alone and Wing Beat with Stone Dragon (Petrified).
+  [hashtable]$Override = @{ 'kaiser.masteryCore3' = 'Inferno Breath'; 'kaiser.masteryCore4' = 'Wing Beat / Stone Dragon' },
   # Print the changes, write nothing.
   [switch]$DryRun
 )
@@ -130,7 +136,7 @@ foreach ($k in $cells.Keys) { if ("$($cells[$k].v)".Trim() -eq 'Class') { $head 
 if (-not $head) { throw "No ""Class"" header in the '$Sheet' tab." }
 $col = @{}
 for ($c = $head.col; $c -le $head.col + 80; $c++) { $h = (& $val $c $head.row).Trim(); if ($h -and -not $col.ContainsKey($h)) { $col[$h] = $c } }
-$need = 'Mastery', 'Mastery 2', 'Mastery 3', 'Mastery 4', 'Origin Skill', 'Ascent Skill', 'Skill 3', 'Enhance 1', 'Enhance 2', 'Enhance 3', 'Enhance 4', 'Common 3'
+$need = 'Mastery', 'Mastery 2', 'Mastery 3', 'Mastery 4', 'Origin Skill', 'Ascent Skill', 'Skill 3', 'Enhance 1', 'Enhance 2', 'Enhance 3', 'Enhance 4', 'Common 1', 'Common 2', 'Common 3'
 $gone = @($need | Where-Object { -not $col.ContainsKey($_) })
 if ($gone.Count) { throw "Columns not found in '$Sheet': $($gone -join ', '). Headers: $($col.Keys -join ', ')" }
 
@@ -176,18 +182,25 @@ for ($r = $head.row + 1; $r -le $head.row + 200; $r++) {
     $s = & $val $col[$pair[1]] $r
     if ($n.Count -eq 1 -and -not (IsPlaceholder $s)) { $new[$n[0].id] = Clean $s }
   }
-  # Four masteries and four boosts, paired by position: the sheet's columns follow the game's node order,
-  # and our English names (KMS translations) can be stale, so they're no reason to reorder on their own.
-  # Two exceptions: a reordering where every moved name matches exactly (Mo Xuan's boosts), and a column
-  # that clearly names one of our other nodes, where the sheet groups skills differently (Kaiser's masteries):
-  # those nodes keep their names.
+  # Masteries, boosts and the two common nodes (Sol Janus, Sol Hecate), paired by position: the sheet's
+  # columns follow the game's node order, and our English names (KMS translations) can be stale, so they're
+  # no reason to reorder on their own. Exceptions: a reordering where every moved name matches exactly (Mo
+  # Xuan's boosts); a column that clearly names one of our other nodes, where the sheet groups skills
+  # differently (Kaiser's masteries): those nodes keep their names unless -Override names them; and fewer
+  # nodes than columns (Lynn has 3 masteries, the sheet 4): only clear matches are renamed.
   $Strong = 0.9
-  foreach ($g in @(@('mastery', @('Mastery', 'Mastery 2', 'Mastery 3', 'Mastery 4')), @('boost', @('Enhance 1', 'Enhance 2', 'Enhance 3', 'Enhance 4')))) {
-    $ns = @($nodes | Where-Object { $_.group -eq $g[0] } | Sort-Object { $_.id })
+  foreach ($g in @(@('mastery', @('Mastery', 'Mastery 2', 'Mastery 3', 'Mastery 4')), @('boost', @('Enhance 1', 'Enhance 2', 'Enhance 3', 'Enhance 4')), @('common', @('Common 1', 'Common 2')))) {
+    $ns = @($nodes | Where-Object { $_.group -eq $g[0] -and ($g[0] -ne 'common' -or $_.role -eq 'Common') } | Sort-Object { $_.id })
     $ss = @($g[1] | ForEach-Object { & $val $col[$_] $r })
-    if ($ns.Count -ne $ss.Count) { Write-Warning "$id has $($ns.Count) $($g[0]) nodes, the sheet $($ss.Count); kept their names."; continue }
     $score = @{}
     for ($i = 0; $i -lt $ns.Count; $i++) { for ($j = 0; $j -lt $ss.Count; $j++) { $score["$i,$j"] = Likeness $ns[$i].name $ss[$j] } }
+    if ($ns.Count -ne $ss.Count) {
+      for ($i = 0; $i -lt [Math]::Min($ns.Count, $ss.Count); $i++) {
+        if ($score["$i,$i"] -ge $Strong -and -not (IsPlaceholder $ss[$i])) { $new[$ns[$i].id] = Clean $ss[$i] }
+        else { Write-Warning "$id has $($ns.Count) $($g[0]) nodes, the sheet $($ss.Count); kept the name of $($ns[$i].id) ""$($ns[$i].name)""." }
+      }
+      continue
+    }
     $bestP = @(0..($ns.Count - 1)); $bestS = -1.0
     foreach ($p in (Permutations $ns.Count)) {
       $sum = 0.0; for ($i = 0; $i -lt $ns.Count; $i++) { $sum += $score["$i,$($p[$i])"] }
@@ -215,10 +228,11 @@ for ($r = $head.row + 1; $r -le $head.row + 200; $r++) {
       $new[$ns[$i].id] = Clean $s
     }
   }
+  foreach ($k in $Override.Keys) { if ($k -like "$id.*") { $new[$k.Substring($id.Length + 1)] = $Override[$k] } }
 
   # Write: name = the sheet's name; short (the label under the node) = its first part when it lists several,
-  # or the old name when that part is one word it starts with ("Basic" of "Basic / Scarlet / Gust / Abyssal
-  # Charge Dive" -> "Basic Charge Drive").
+  # or the old label when that part is one word it starts with ("Basic" of "Basic / Scarlet / Gust / Abyssal
+  # Charge Dive" -> "Basic Charge Drive") or that part is the old label plus ":" ("Sol Janus: Dawn" -> "Sol Janus").
   $changes = @()
   $text = [regex]::Replace($text, $nodeRx, {
     param($m)
@@ -229,8 +243,8 @@ for ($r = $head.row + 1; $r -le $head.row + 200; $r++) {
     $short = ''
     if ($name -match ' / ') {
       $short = ($name -split ' / ')[0]
-      $was = ($old -replace '^HEXA\s+', '' -split ' / ')[0]
-      if ($short -notmatch ' ' -and $was.StartsWith("$short ")) { $short = $was }
+      $was = if ($m.Groups['short'].Value) { $m.Groups['short'].Value } else { ($old -replace '^HEXA\s+', '' -split ' / ')[0] }
+      if (($short -notmatch ' ' -and $was.StartsWith("$short ")) -or $short.StartsWith("$($was):")) { $short = $was }
     }
     if ($old -ne $name -or $m.Groups['short'].Value -ne $short) { $script:changes += ("    {0,-13} {1,-40} -> {2}" -f $nid, $old, $name) }
     $line = "    { id: $(Js $nid), name: $(Js $name)"

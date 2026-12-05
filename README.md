@@ -11,7 +11,6 @@ Tools for a MapleStory party, live at https://dubfighter1337.github.io/Mapletool
 | **Boss Planner** (`planner.html`) | Per character: the weekly bosses, crystals (14 per character, 180 per world) and mesos. Ticking a schedule group ticks its bosses here. |
 | **Dailies** (`dailies.html`) | Per character: daily, weekly and monthly tasks (symbols, Monster Park, Ursus, daily bosses, guild, ...) plus custom ones. |
 | **Boss Info** (`bossinfo.html`) | Every weekly and monthly boss: level, HP, ARC / SAC needed and crystal; click a boss for party size, time limit, deaths and drops. |
-| **Event** (`event.html`) | The current event's checklist (now Challenger World 4, Day 0) with a checkbox on every line, green when done. Ticked per player, not per character. |
 
 The menu on every page comes from `TOOLS` in `app/site.js`; add a new tool there. The logo is
 `app/mushroom.png`, made from a MapleStory mushroom picture by `tools/make-logo.ps1` (recolours it to the
@@ -20,7 +19,7 @@ site's teal).
 ## Logins and parties
 
 **Logins.** On the Characters page you make a login with a **name and PIN** (the main character's name works
-well). Your characters, their Boss Planner and Dailies picks and your Event ticks live in your login, so they're
+well). Your characters and their Boss Planner and Dailies picks live in your login, so they're
 the same on every device and in every party you're in: you only update them once. Log in on another device with
 the same name and PIN, or scan **Show QR code** (a login link, `index.html?login=<key>`). Logged out, the site
 still works, but only in that browser.
@@ -31,8 +30,8 @@ added later as another way to reach the same account.
 
 **Parties.** On the **Party** page (`party.html`) you **create** a party (you get a code like `ABCDE-FGHJK`) or
 **join** one with a code or invite link (`party.html?join=CODE`). You can be in several parties: the Party page
-has a tab per party, and the chip at the top right of every page switches the party the Boss Schedule, Planner,
-Dailies and Event show. Each party shows everyone's characters; the boss schedule, presets and custom dailies
+has a tab per party, and the chip at the top right of every page switches the party the Boss Schedule, Planner
+and Dailies show. Each party shows everyone's characters; the boss schedule, presets and custom dailies
 belong to the party. People only see the parties they're in.
 
 Whoever made a party is its **leader**: they can rename it, remove people and delete it (if they leave, the next
@@ -135,15 +134,13 @@ boxes, Boss Ring Boxes, Sol Erda and Whisper crystals. The numbers come from:
 - `data/boss-party.js`: the most players per difficulty, from the same wiki run (Extreme Lotus 2, the Grandis
   bosses 3). The Boss Schedule caps a group at it and the Boss Planner splits a crystal no further.
 
-## Event
+## Event (taken down)
 
-The current event's checklist, from `data/events.js` (`app/event.js`). Every line has a checkbox and turns
-green when ticked; lines under a task (the event rings, the bosses) have their own. Ticks are saved per
-player (`events/<eventId>/<playerId>` in the party), not per character, because event characters (a new
-Challenger World) often don't exist yet. In a party you see how far the others are.
-
-For the next event, replace the list in `data/events.js` and give it a new `id`: everyone starts with
-nothing ticked. Keep a line's `id` when only its text changes, so its tick stays.
+The Event page (the Challenger World 4, Day 0 checklist, ticked per player) was taken down on 2026-12-05.
+`event.html` now sends old links to the start page. People's ticks are still in their accounts
+(`events/<eventId>`), and the page is in git history: `event.html`, `app/event.js`, `app/event.css` and
+`data/events.js` as of commit `38c7532`. For a new event, bring those back, put the new checklist in
+`data/events.js` with a new `id`, and add the page to `TOOLS` in `app/site.js` again.
 
 ## Upcoming patches
 
@@ -272,21 +269,24 @@ Korean name), so when it's done it runs `tools\import-names.ps1` (below) on the 
 The [HEXA Matrix Progress Tracker](https://docs.google.com/spreadsheets/d/1tAqL-CsoV73_lJHcJ6SJyDT9BRJaoW6k_Nb2e_P9jhk/edit)
 sheet has the GMS name of every node for every class: its **Full Class** tab has one row per class (the class
 box on its first page looks names up there). It has no upgrade order. For names, the order of sources is:
-a class's own tracker sheet (Hoyoung, Ren, Erel, Sia, Wind Archer) > this sheet > Metumtam. To refresh:
+a class's own tracker sheet (Hoyoung, Ren, Erel, Sia) > this sheet > Metumtam (Wind Archer's own sheet only
+gives its order). To refresh:
 
 ```
 powershell -ExecutionPolicy Bypass -File tools\import-names.ps1
 powershell -ExecutionPolicy Bypass -File tools\import-names.ps1 -DryRun -Only kain,lara
 ```
 
-Only names change (ids, icons, costs and orders stay, so saved levels too). Masteries and boosts are paired
-with the sheet's columns by position, because Metumtam's English names can be stale (Kinesis's
-"Psychic Tornado" is "Ultimate: Checkmate" now). Two exceptions: when every moved name matches exactly,
-it follows the names (Mo Xuan's boosts); and when the sheet groups skills differently (Kaiser's Inferno Breath
-and Wing Beat), those nodes keep their names. A node whose name lists several skills shows the first one under its
-icon. `-Fix` holds spelling fixes for the sheet ("Imortal" -> "Immortal"), and `-DryRun` prints the changes
-without writing them. Classes the sheet doesn't have yet (Lethe), and placeholders in it ("Skill 3", "TBD"),
-keep their old names.
+It's a GMS sheet, so its names are used as they are, except for spelling mistakes. Only names change (ids,
+icons, costs and orders stay, so saved levels too). Masteries, boosts and Sol Janus / Sol Hecate are paired with
+the sheet's columns by position, because Metumtam's English names can be stale (Kinesis's "Psychic Tornado" is
+"Ultimate: Checkmate" now). When every moved name matches exactly, it follows the names instead (Mo Xuan's
+boosts). Where the sheet puts a skill on the wrong node, `-Override` gives the name: Kaiser's sheet row swaps
+Inferno Breath and Stone Dragon between Mastery 3 and 4, but the game data has Inferno Breath alone and Wing
+Beat with Stone Dragon. A node whose name lists several skills shows the first one under its icon. `-Fix`
+holds the spelling fixes ("Imortal" -> "Immortal"), and `-DryRun` prints the changes without writing them.
+Classes the sheet doesn't have yet (Lethe), and placeholders in it ("Skill 3", "TBD"), keep their old names.
+Running it again changes nothing unless the sheet did.
 
 ### A better priority order from a tracker sheet
 
@@ -378,7 +378,7 @@ party.html            Party page (app/partypage.js, partypage.css)
 admin.html            admin page, Google sign-in (app/admin.js, admin.css)
 app/bossing.js        boss helpers shared by the schedule and planner (resets, which bosses a group clears)
 app/config.js         Firebase config + character lookup relay URL
-app/roster.*, hexa.*, bosses.*, planner.*, dailies.*, event.*   one script + stylesheet per page
+app/roster.*, hexa.*, bosses.*, planner.*, dailies.*   one script + stylesheet per page
 app/account.js        Characters page: login, QR code / login link and backup
 app/charcard.js       the character card (Characters and Party pages)
 app/arrange.js        drag and drop for Reorder (characters) and Arrange (schedule layout)
@@ -391,8 +391,7 @@ data/boss-info.js     boss level, HP and Force needed per difficulty (from the b
 data/boss-details.js  party, time limit, deaths and drops per difficulty (from the wiki)
 data/boss-party.js    the most players per boss difficulty (from the wiki)
 bossinfo.html         Boss Info
-event.html            Event (the current event's checklist)
-data/events.js        the Event checklist
+event.html            redirect to the start page (the Event page was taken down)
 database.rules.json   Firebase Realtime Database rules
 tools/lookup-relay.gs  character lookup relay (Google Apps Script)
 data/hexa-costs.js    HEXA cost tables

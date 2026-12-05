@@ -26,7 +26,7 @@
 //                 presets: { <presetId>: { name, owner, sel } } }
 //   tasks:      { chars: { <charId>: { sel: { <taskId>: true }, done: { <taskId>: tickedAt | { n, at } }, hidden } },
 //                 custom: { <taskId>: { name, reset, owner } }, presets: { <presetId>: { name, owner, sel } } }
-//   events:     { <eventId>: { <playerId>: { <taskId>: tickedAt } } }   Event page, per player (data/events.js)
+//   events:     { <eventId>: { <playerId>: { <taskId>: tickedAt } } }   Event page ticks, per player (the page is down since 2026-12-05; the ticks stay)
 // Party.update() takes paths in this shape and writes each one where it lives (your account, a party
 // mate's account, or the party).
 window.Party = (function () {

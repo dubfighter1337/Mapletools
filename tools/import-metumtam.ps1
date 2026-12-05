@@ -128,4 +128,4 @@ foreach ($c in $data['classes']) {
 Write-Host "Imported $count classes."
 
 # GMS skill names from the HEXA tracker sheet beat Metumtam's KMS translations: put them back on what we just wrote.
-if ($imported.Count) { & (Join-Path $PSScriptRoot 'import-names.ps1') -Only $imported.ToArray() -Skip $Skip }
+if ($imported.Count) { & (Join-Path $PSScriptRoot 'import-names.ps1') -Only $imported.ToArray() }
