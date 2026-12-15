@@ -145,7 +145,7 @@ The Event page (the Challenger World 4, Day 0 checklist, ticked per player) was 
 ## Upcoming patches
 
 Patch changes can be prepared in the data and switched on later in `data/patches.js`. v.272
-(November 11, 2026) is ready but switched off; set `v272: true` once it's live:
+(November 11, 2026) is live and switched on (`v272: true`, since December 15, 2026):
 - Easy Cygnus is removed; Normal Cygnus, Hard Hilla and Chaos Pink Bean become daily bosses (they leave the
   Boss Planner and appear under Daily Bosses on the Dailies page).
 - Monster Park Extreme is removed; the weekly "Extreme Monster Parker" quest and buying Extreme Momo are added.
@@ -286,7 +286,11 @@ Inferno Breath and Stone Dragon between Mastery 3 and 4, but the game data has I
 Beat with Stone Dragon. A node whose name lists several skills shows the first one under its icon. `-Fix`
 holds the spelling fixes ("Imortal" -> "Immortal"), and `-DryRun` prints the changes without writing them.
 Classes the sheet doesn't have yet (Lethe), and placeholders in it ("Skill 3", "TBD"), keep their old names.
-Running it again changes nothing unless the sheet did.
+When the sheet names a 3rd skill ("Skill 3") for a class that has no Skill III node, the script adds one
+(`skillCore3`, cost `skill3`, no icon yet): MapleScouter's data has none for Mercedes, so its Varian Surge
+comes from here and isn't in Mercedes's priority orders. Kanna, Hayato, Lynn and Mo Xuan have no 3rd skill
+in either source yet (the sheet says "Skill 3"), so they have no Skill III node; Erel and Sia use the Erda
+Link board. Running it again changes nothing unless the sheet did.
 
 ### A better priority order from a tracker sheet
 
@@ -298,7 +302,10 @@ for a class that's already in MapleTools:
 powershell -ExecutionPolicy Bypass -File tools\import-order.ps1 -Id wind_archer -Source "https://docs.google.com/spreadsheets/d/1OTzSShmoZ26MREzUkKt6BRF5nEWuIOxHd6wwTZrIWWY/edit" -OrderName "Efficiency order (WA tracker sheet)"
 ```
 
-Only the class's priority order changes: its nodes, icons and ids stay, so everyone's saved levels do too.
+Only the class's priority orders change: the sheet's order becomes the first one in the list and the class's
+other orders (MapleScouter's) stay after it, because they can cover nodes the sheet doesn't have yet (the
+Wind Archer sheet has no Sylph's Breath, the 3rd skill). Its nodes, icons and ids stay, so everyone's saved
+levels do too. Running it again resets `dataNote` to `-Note`.
 The sheet's skill names are matched to the class's nodes (a name with "/" matches any of its parts, small
 spelling differences are fine; the script prints every match, and `-Map @{ '<sheet name>' = '<node id>' }`
 fixes one it can't place). A skill on its own list in the sheet (Sol Janus) stays out of the order. Costs

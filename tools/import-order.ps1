@@ -2,7 +2,8 @@
 .SYNOPSIS
   Takes the upgrade (efficiency) order from a HEXA tracker sheet that lists one level-up per row, under the
   headers "Skill Name" and "Level" ("Lv. 01"), and puts it in an existing data/classes/<Id>.js as that
-  class's priority order. The class keeps its nodes, icons and ids, so everyone's saved levels stay.
+  class's first priority order; its other orders (MapleScouter's) stay in the list after it. The class
+  keeps its nodes, icons and ids, so everyone's saved levels stay.
   Back-to-back levels of one skill become one step; skills the sheet keeps on a separate list (Sol Janus in
   the Wind Archer sheet) stay out of the order and show as "not in this order" in the HEXA Planner.
 
@@ -136,9 +137,14 @@ for ($i = 0; $i -lt $steps.Count; $i += 8) {
   $L.Add('      ' + (($steps[$i..([Math]::Min($i + 7, $steps.Count - 1))] | ForEach-Object { "[$(Js $_[0]),$($_[1])]" }) -join ', ') + ',')
 }
 $L.Add('    ] },')
-$L.Add('  ],')
 $m = [regex]::Match($text, '(?s)\n  orders: \[.*?\n  \],\n')
 if (-not $m.Success) { throw "Couldn't find the orders list in $path." }
+# The class's other orders (MapleScouter's) stay in the list, after the sheet's: they can cover nodes the
+# sheet doesn't have yet (Wind Archer's 3rd skill).
+foreach ($o in [regex]::Matches($m.Value, '(?s)\n(    \{ id: "(?<id>[^"]+)",.*?\n    \] \},)')) {
+  if ($o.Groups['id'].Value -ne 'sheet-efficiency') { $L.Add($o.Groups[1].Value) }
+}
+$L.Add('  ],')
 $text = $text.Substring(0, $m.Index) + "`n" + ($L -join "`n") + "`n" + $text.Substring($m.Index + $m.Length)
 
 $day = Get-Date -Format yyyy-MM-dd

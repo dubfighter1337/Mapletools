@@ -182,6 +182,18 @@ for ($r = $head.row + 1; $r -le $head.row + 200; $r++) {
     $s = & $val $col[$pair[1]] $r
     if ($n.Count -eq 1 -and -not (IsPlaceholder $s)) { $new[$n[0].id] = Clean $s }
   }
+  # A 3rd skill the sheet names but our source doesn't have (MapleScouter's KMS data has no Skill III node for
+  # Mercedes): add the node after the Ascent node, so it can be levelled. It isn't in any priority order.
+  $added = @()
+  $s3 = & $val $col['Skill 3'] $r
+  if (-not @($nodes | Where-Object { $_.role -eq 'Skill III' }).Count -and -not (IsPlaceholder $s3) -and $text -notmatch '(?m)^    \{ id: "skillCore3",') {
+    $asc = [regex]::Match($text, '(?m)^    \{ id: "[^"]+",[^\n]*role: "Ascent"[^\n]*\n')
+    if ($asc.Success) {
+      $icon = if (Test-Path (Join-Path $Root "data/icons/$id/skillCore3.png")) { ", icon: ""data/icons/$id/skillCore3.png""" } else { '' }
+      $text = $text.Insert($asc.Index + $asc.Length, "    { id: ""skillCore3"", name: $(Js (Clean $s3)), group: ""skill"", role: ""Skill III"", max: 30$icon, cost: ""skill3"" },`n")
+      $added += ("    {0,-13} {1,-40} -> {2}" -f 'skillCore3', '(new Skill III node)', (Clean $s3))
+    }
+  }
   # Masteries, boosts and the two common nodes (Sol Janus, Sol Hecate), paired by position: the sheet's
   # columns follow the game's node order, and our English names (KMS translations) can be stale, so they're
   # no reason to reorder on their own. Exceptions: a reordering where every moved name matches exactly (Mo
@@ -251,6 +263,7 @@ for ($r = $head.row + 1; $r -le $head.row + 200; $r++) {
     if ($short) { $line += ", short: $(Js $short)" }
     return $line + $m.Groups['rest'].Value
   })
+  $changes = @($added) + @($changes)
   if (-not $changes.Count) { continue }
   Write-Host "$id ($($changes.Count)):"
   $changes | ForEach-Object { Write-Host $_ }

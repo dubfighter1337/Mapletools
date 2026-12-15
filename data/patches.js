@@ -5,7 +5,7 @@ MapleData.patches = {
   // daily bosses; Monster Park Extreme removed (new weekly "Extreme Monster Parker" quest and Extreme Momo
   // in the General Store); Ursus once a day with 2x Golden Time all day; weekly and monthly bosses get a
   // 20 minute time limit and most lose about a third of their HP (below).
-  v272: false,
+  v272: true,
 };
 
 // What a patch changes about the bosses themselves, shown on the Boss Info page once it's switched on.
