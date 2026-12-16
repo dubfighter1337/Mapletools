@@ -241,8 +241,10 @@ It writes `data/classes/<id>.js` and icons to `data/icons/<id>/`, and adds the c
 
 Erda Link trackers: the 3rd skill (Geis of Lugh for Erel, Stellar Remnants for Sia; `$Skill3Bases` in the
 script) becomes a Skill III node. The trackers added it to the board in December 2026 but not yet to the
-"Vinny Prog" order ("Progression will update soon(tm)"), so it has no costs and the order doesn't level it.
-The tracker's costs come only from its order, so re-import once the order has it and the costs come along.
+"Vinny Prog" order ("Progression will update soon(tm)"), so the order doesn't level it and the tracker has
+no costs for it (they come only from its order). Until then the script uses the in-game costs a player
+gave: 7 Sol Erda / 140 fragments to unlock, then the same as Ascent (152 Sol Erda / 4,540 fragments to 30).
+Re-import once the order has it, and the tracker's own costs and steps come along.
 
 Examples (these are the commands used to build the current data):
 

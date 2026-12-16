@@ -91,7 +91,7 @@ MapleData.addClass({
     { id: "sol-hecate", name: "Sol Hecate", group: "common", max: 30, x: 35, y: 27, icon: "data/icons/common/sol-hecate.png", costs: [[7,125],[2,38],[2,44],[2,50],[3,57],[3,63],[3,69],[5,75],[5,82],[14,300],[5,110],[5,124],[6,138],[6,152],[6,165],[6,179],[6,193],[6,207],[7,220],[17,525],[7,234],[7,248],[7,262],[7,275],[7,289],[9,303],[9,317],[9,330],[10,344],[20,750]] },
     { id: "tree-of-stars", name: "Tree of Stars", group: "common", max: 30, x: 43, y: 39, icon: "data/icons/common/tree-of-stars.png", costs: [[4,90],[1,25],[1,30],[1,35],[2,40],[2,45],[2,50],[3,55],[3,60],[9,180],[3,73],[3,81],[3,90],[3,98],[4,107],[4,115],[4,124],[4,132],[4,141],[14,315],[4,151],[5,160],[5,170],[5,179],[5,189],[5,198],[5,208],[5,217],[6,227],[18,450]] },
     { id: "lock", name: "Lock", group: "special", max: 1, x: 35, y: 49, icon: "data/icons/sia/lock.png" },
-    { id: "stellar-remnants", name: "Stellar Remnants", group: "skill", role: "Skill III", max: 30, x: 43, y: 32, icon: "data/icons/sia/stellar-remnants.png" },
+    { id: "stellar-remnants", name: "Stellar Remnants", group: "skill", role: "Skill III", max: 30, x: 43, y: 32, icon: "data/icons/sia/stellar-remnants.png", costs: [[7,140],[1,30],[1,35],[1,40],[2,45],[2,50],[2,55],[3,60],[3,65],[10,200],[3,80],[3,90],[4,100],[4,110],[4,120],[4,130],[4,140],[4,150],[5,160],[15,350],[5,170],[5,180],[5,190],[5,200],[5,210],[6,220],[6,230],[6,240],[7,250],[20,500]] },
   ],
   // Each step: [node id, target level] or [node id, target level, "note"]. Listed in upgrade order.
   orders: [

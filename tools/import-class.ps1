@@ -276,9 +276,8 @@ function Import-ErdaLink($Book) {
     } elseif ($n.group -eq 'shinestone' -and $shineMax -gt 0) {
       $n.max = $shineMax
     } elseif ($n.group -eq 'skill') {
-      # A skill the order doesn't level yet (the 3rd skill when it was added): full range, costs unknown.
+      # A skill the order doesn't level yet (the 3rd skill when it was added): full range, costs below.
       $n.max = 30
-      $Warnings.Add("'$($row.name)' is not in the order yet, so it has no costs")
     } elseif ($n.group -eq 'boost') {
       $n.group = 'special'
     }
@@ -299,6 +298,17 @@ function Import-ErdaLink($Book) {
       if ($janus.costs -and $l -le $janus.costs.Count) { $costs += , $janus.costs[$l - 1] } else { $costs += , $hecate.costs[$l - 1] }
     }
     $janus.costs = $costs; $janus.max = $hecate.max
+  }
+
+  # The 3rd skill isn't in the order yet, so the tracker has no costs for it. In game it unlocks for
+  # 7 Sol Erda / 140 fragments and then levels like the other skills (a player's word, December 17, 2026),
+  # so level 1 is that and levels 2-30 are Ascent's (Ascent is the other skill you unlock).
+  $ascent = $nodes | Where-Object { $_.id -eq 'ascent' } | Select-Object -First 1
+  foreach ($s3 in @($nodes | Where-Object { $_.role -eq 'Skill III' -and -not $_.costs })) {
+    if (-not ($ascent -and $ascent.costs -and $ascent.costs.Count -ge 30)) { $Warnings.Add("'$($s3.name)' has no costs (no Ascent costs to borrow)"); continue }
+    $costs = @(, @(7, 140)); for ($l = 2; $l -le 30; $l++) { $costs += , $ascent.costs[$l - 1] }
+    $s3.costs = $costs
+    $Warnings.Add("'$($s3.name)' is not in the order yet: costs are 7 Sol Erda / 140 fragments to unlock, then Ascent's")
   }
 
   $steps = New-Object System.Collections.Generic.List[object]
