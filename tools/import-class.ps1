@@ -160,6 +160,8 @@ function Read-HexaPriority($Book) {
 $StatBases = 'str|dex|int|luk|all stats|attack power|magic att|damage percentile|boss damage|ignore defense|critical damage|critical rate|normal enemy damage|abnormal status damage boost'
 $UtilityBases = 'exp obtained|item drop rate|mesos obtained|buff duration|summon duration|skill cooldown|fruits of mastery|sacred power|fragment of distorted time'
 $KeepCaps = @('EXP', 'ATT', 'STR', 'DEX', 'INT', 'LUK', 'M1', 'M2', 'SHINE')
+# The 3rd 6th-job skill on each Erda Link board (live December 16, 2026). Add the next SHINE class's here.
+$Skill3Bases = 'geis of lugh|stellar remnants'
 
 function Nice-Name([string]$s) {
   if ($s -cne $s.ToUpper()) { return $s }
@@ -256,6 +258,7 @@ function Import-ErdaLink($Book) {
     $n = [ordered]@{ id = $nid; name = $display; group = 'boost'; min = 0; max = 1; x = $row.x; y = $row.y; costs = $null; icon = $null }
 
     if ($bk -match '^(origin|ascent)$') { $n.group = 'skill' }
+    elseif ($bk -match "^($Skill3Bases)$") { $n.group = 'skill'; $n.role = 'Skill III' }
     elseif ($bk -match '^m\d$') { $n.group = 'mastery' }
     elseif ($bk -match '^(sol janus|sol hecate|tree of stars)$') { $n.group = 'common' }
     elseif ($bk -like 'shinestone*') { $n.group = 'shinestone' }
@@ -272,6 +275,10 @@ function Import-ErdaLink($Book) {
       $n.costs = $costs
     } elseif ($n.group -eq 'shinestone' -and $shineMax -gt 0) {
       $n.max = $shineMax
+    } elseif ($n.group -eq 'skill') {
+      # A skill the order doesn't level yet (the 3rd skill when it was added): full range, costs unknown.
+      $n.max = 30
+      $Warnings.Add("'$($row.name)' is not in the order yet, so it has no costs")
     } elseif ($n.group -eq 'boost') {
       $n.group = 'special'
     }

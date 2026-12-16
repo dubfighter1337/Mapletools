@@ -239,6 +239,11 @@ powershell -ExecutionPolicy Bypass -File tools\import-class.ps1 -Source "<sheet 
 
 It writes `data/classes/<id>.js` and icons to `data/icons/<id>/`, and adds the class to `data/classes/index.js`.
 
+Erda Link trackers: the 3rd skill (Geis of Lugh for Erel, Stellar Remnants for Sia; `$Skill3Bases` in the
+script) becomes a Skill III node. The trackers added it to the board in December 2026 but not yet to the
+"Vinny Prog" order ("Progression will update soon(tm)"), so it has no costs and the order doesn't level it.
+The tracker's costs come only from its order, so re-import once the order has it and the costs come along.
+
 Examples (these are the commands used to build the current data):
 
 ```
@@ -291,8 +296,8 @@ Classes the sheet doesn't have yet (Lethe), and placeholders in it ("Skill 3", "
 When the sheet names a 3rd skill ("Skill 3") for a class that has no Skill III node, the script adds one
 (`skillCore3`, cost `skill3`, no icon yet): MapleScouter's data has none for Mercedes, so its Varian Surge
 comes from here and isn't in Mercedes's priority orders. Kanna, Hayato, Lynn and Mo Xuan have no 3rd skill
-in either source yet (the sheet says "Skill 3"), so they have no Skill III node; Erel and Sia use the Erda
-Link board. Running it again changes nothing unless the sheet did.
+in either source yet (the sheet says "Skill 3"), so they have no Skill III node; Erel and Sia get theirs from
+their Erda Link trackers (see above). Running it again changes nothing unless the sheet did.
 
 ### A better priority order from a tracker sheet
 
