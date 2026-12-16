@@ -6,7 +6,7 @@
 
   Which source wins for a class's names: its own tracker sheet (Hoyoung, Ren, Erel, Sia: -Skip) > this sheet >
   MapleScouter/Metumtam (KMS translations, "Skill III" placeholders). The sheet has no upgrade order, so
-  priority orders still come from MapleScouter, or a tracker sheet's order (Wind Archer, tools/import-order.ps1).
+  priority orders still come from MapleScouter, or a tracker sheet's order (tools/import-order.ps1).
   tools\import-metumtam.ps1 runs this script after every import, so a Metumtam refresh keeps the GMS names.
 
 .EXAMPLE
@@ -21,8 +21,8 @@ param(
   [string]$Sheet = 'Full Class',
   # Class ids to do (default: every class in the sheet minus -Skip).
   [string[]]$Only,
-  # Classes whose names come from their own tracker sheet. (Wind Archer's own sheet only gives its order,
-  # tools/import-order.ps1, so its names come from here like the rest.)
+  # Classes whose names come from their own tracker sheet. (A class with only an order from a tracker
+  # sheet, tools/import-order.ps1, gets its names from here like the rest.)
   [string[]]$Skip = @('hoyoung', 'ren', 'erel', 'sia'),
   # Sheet class name -> class id, for names that don't match the class's name in MapleTools.
   [hashtable]$ClassMap = @{ 'Arch Mage IL' = 'arch_mage_ice_lightning'; 'Arch Mage FP' = 'arch_mage_fire_poison' },

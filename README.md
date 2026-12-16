@@ -174,7 +174,7 @@ Covers all 54 classes.
 
 | Classes | System | Data from |
 |---|---|---|
-| Hoyoung, Ren | HEXA Matrix | Soushi's HEXA tracker (MapleScouter priority orders, 6 variants) |
+| Hoyoung, Ren | HEXA Matrix | Soushi's HEXA tracker (MapleScouter priority orders: the 2 with the 3rd skill) |
 | Erel Light, Sia Astelle | Erda Link | Erel / Sia Erda Link trackers ("Vinny Prog" order) |
 | The other 50 | HEXA Matrix | [Metumtam](https://github.com/darealshekel/Metumtam) (MapleScouter orders, fragment- and Sol Erda-limited) |
 
@@ -262,7 +262,7 @@ powershell -ExecutionPolicy Bypass -File tools\import-metumtam.ps1
 powershell -ExecutionPolicy Bypass -File tools\import-metumtam.ps1 -Only kain,lara
 ```
 
-It skips `hoyoung`, `ren`, `erel`, `sia` and `wind_archer` (they have their own sources; change with `-Skip`), downloads
+It skips `hoyoung`, `ren`, `erel` and `sia` (they have their own sources; change with `-Skip`), downloads
 icons it doesn't have yet, adds Sol Janus (not in Metumtam's orders), and treats each HEXA Stat step as
 "level that stat node to 20". Metumtam's names are KMS translations (third skill nodes only have a
 Korean name), so when it's done it runs `tools\import-names.ps1` (below) on the classes it wrote.
@@ -272,8 +272,7 @@ Korean name), so when it's done it runs `tools\import-names.ps1` (below) on the 
 The [HEXA Matrix Progress Tracker](https://docs.google.com/spreadsheets/d/1tAqL-CsoV73_lJHcJ6SJyDT9BRJaoW6k_Nb2e_P9jhk/edit)
 sheet has the GMS name of every node for every class: its **Full Class** tab has one row per class (the class
 box on its first page looks names up there). It has no upgrade order. For names, the order of sources is:
-a class's own tracker sheet (Hoyoung, Ren, Erel, Sia) > this sheet > Metumtam (Wind Archer's own sheet only
-gives its order). To refresh:
+a class's own tracker sheet (Hoyoung, Ren, Erel, Sia) > this sheet > Metumtam. To refresh:
 
 ```
 powershell -ExecutionPolicy Bypass -File tools\import-names.ps1
@@ -306,14 +305,16 @@ powershell -ExecutionPolicy Bypass -File tools\import-order.ps1 -Id wind_archer 
 ```
 
 Only the class's priority orders change: the sheet's order becomes the first one in the list and the class's
-other orders (MapleScouter's) stay after it, because they can cover nodes the sheet doesn't have yet (the
-Wind Archer sheet has no Sylph's Breath, the 3rd skill). Its nodes, icons and ids stay, so everyone's saved
-levels do too. Running it again resets `dataNote` to `-Note`.
+other orders (MapleScouter's) stay after it, because they can cover nodes the sheet doesn't have yet. Its
+nodes, icons and ids stay, so everyone's saved levels do too. Running it again resets `dataNote` to `-Note`.
 The sheet's skill names are matched to the class's nodes (a name with "/" matches any of its parts, small
 spelling differences are fine; the script prints every match, and `-Map @{ '<sheet name>' = '<node id>' }`
 fixes one it can't place). A skill on its own list in the sheet (Sol Janus) stays out of the order. Costs
-come from `data/hexa-costs.js` as for every class. Wind Archer's order comes from this; add a class done this
-way to the Metumtam importer's `-Skip` list, or a Metumtam refresh would bring back MapleScouter's order.
+come from `data/hexa-costs.js` as for every class. Add a class done this way to the Metumtam importer's
+`-Skip` list, or a Metumtam refresh would replace the sheet's order with MapleScouter's.
+
+Wind Archer used this from 2026-12-03 to 2026-12-16 (the example above). That sheet has no Sylph's Breath, the
+3rd skill, so since the 3rd skill went live Wind Archer is back on MapleScouter's orders, which have it.
 
 ### Icons
 
@@ -410,7 +411,7 @@ data/icons/           node icons
 data/my-levels.js     your starting levels from your sheets (local only, not in git)
 tools/import-class.ps1  sheet -> data importer
 tools/import-metumtam.ps1  Metumtam data.js -> the other 50 classes
-tools/import-order.ps1  tracker sheet's efficiency order -> a class's priority order (Wind Archer)
+tools/import-order.ps1  tracker sheet's efficiency order -> a class's priority order
 tools/import-names.ps1  HEXA Matrix Progress Tracker -> GMS skill names for the Metumtam classes
 tools/fetch-icons.ps1   wiki -> skill icons
 tools/lib/              shared helpers (xlsx reader, class file writer)
