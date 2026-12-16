@@ -21,7 +21,9 @@ param(
   # Read current levels from this sheet instead of -Source (e.g. your own copy of the tracker).
   [string]$LevelsFrom,
   # Write the levels found in the sheet to data/my-levels.js (used as your starting point).
-  [switch]$SaveLevels
+  [switch]$SaveLevels,
+  # HEXA sheets: also import the orders that never level the 3rd skill (left out by default).
+  [switch]$KeepAllOrders
 )
 
 $ErrorActionPreference = 'Stop'
@@ -105,6 +107,15 @@ function Import-Hexa($Book) {
       $steps.Add(@($nid, $lvl))
     }
     $orders.Add([ordered]@{ id = (Slug $title); name = $title; steps = $steps })
+  }
+  # The 3rd skill (Skill III) is live in GMS since 2026-12-16, so orders that never level it are out of date:
+  # when some orders do level it (Soushi's "(Skill3)" / "(Taotie)" tabs), only those are kept.
+  $s3 = @($nodes | Where-Object { $_.role -eq 'Skill III' } | ForEach-Object { $_.id })
+  $with = @($orders | Where-Object { $o = $_; @($o.steps | Where-Object { $s3 -contains $_[0] }).Count })
+  if (-not $KeepAllOrders -and $with.Count -and $with.Count -lt $orders.Count) {
+    $gone = @($orders | Where-Object { $with -notcontains $_ } | ForEach-Object { $_.name })
+    Write-Host "Left out, no 3rd skill in them (-KeepAllOrders keeps them): $($gone -join ', ')"
+    $orders = $with
   }
 
   $updated = ''

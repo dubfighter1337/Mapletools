@@ -233,6 +233,9 @@ powershell -ExecutionPolicy Bypass -File tools\import-class.ps1 -Source "<sheet 
 - `-SaveLevels`: also copy the levels typed into that sheet as your starting levels.
 - `-LevelsFrom "<link>"`: take the levels from another sheet (e.g. your own copy) instead.
 - `-Category`: `Warrior`, `Mage`, `Archer`, `Thief` or `Pirate` (groups the class in the class list).
+- `-KeepAllOrders`: HEXA sheets only. Since the 3rd skill went live (December 16, 2026), only the sheet's
+  orders that level it are imported (Soushi's "(Skill3)" tabs for Ren, "(Taotie)" for Hoyoung); the older
+  Hecate and Lotus tabs are left out. This keeps them too.
 
 It writes `data/classes/<id>.js` and icons to `data/icons/<id>/`, and adds the class to `data/classes/index.js`.
 
