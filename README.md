@@ -178,6 +178,8 @@ Covers all 54 classes.
 | Erel Light, Sia Astelle | Erda Link | Erel / Sia Erda Link trackers ("Vinny Prog" order) |
 | The other 50 | HEXA Matrix | [Metumtam](https://github.com/darealshekel/Metumtam) (MapleScouter orders, fragment- and Sol Erda-limited) |
 | Dark Knight (extra) | HEXA Matrix | LazyVista's GMS charts (fragment- and Sol Erda-limited), default; MapleScouter's after them |
+| Kanna, Hayato (extra) | HEXA Matrix | GMS charts (Kanna: will / Lostara, 2026-12-16; Hayato: Luminescence, 2026-08-29), default; MapleScouter's after them |
+| Lynn (changed) | HEXA Matrix | MapleScouter's orders with the 3rd skill added next to Beast's Rage, shown with a red "guideline" warning |
 
 All data lives in this folder (`data/`). The app never talks to Google Sheets or other sites.
 Metumtam's orders for 48 classes were calculated with KMS data, so some skills can be ahead of GMS;
@@ -270,7 +272,7 @@ powershell -ExecutionPolicy Bypass -File tools\import-metumtam.ps1
 powershell -ExecutionPolicy Bypass -File tools\import-metumtam.ps1 -Only kain,lara
 ```
 
-It skips `hoyoung`, `ren`, `erel`, `sia` and `dark_knight` (they have their own sources or orders; change
+It skips `hoyoung`, `ren`, `erel`, `sia`, `dark_knight`, `kanna`, `hayato` and `lynn` (they have their own sources or orders; change
 with `-Skip`), downloads
 icons it doesn't have yet, adds Sol Janus (not in Metumtam's orders), and treats each HEXA Stat step as
 "level that stat node to 20". Metumtam's names are KMS translations (third skill nodes only have a
@@ -299,9 +301,10 @@ holds the spelling fixes ("Imortal" -> "Immortal"), and `-DryRun` prints the cha
 Classes the sheet doesn't have yet (Lethe), and placeholders in it ("Skill 3", "TBD"), keep their old names.
 When the sheet names a 3rd skill ("Skill 3") for a class that has no Skill III node, the script adds one
 (`skillCore3`, cost `skill3`, no icon yet): MapleScouter's data has none for Mercedes, so its Varian Surge
-comes from here and isn't in Mercedes's priority orders. Kanna, Hayato, Lynn and Mo Xuan have no 3rd skill
-in either source yet (the sheet says "Skill 3"), so they have no Skill III node; Erel and Sia get theirs from
-their Erda Link trackers (see above). Running it again changes nothing unless the sheet did.
+comes from here and isn't in Mercedes's priority orders. Kanna, Hayato and Lynn are in neither source (the sheet
+says "Skill 3"), so their 3rd skill (and Kanna's and Hayato's 3rd common node) was added by hand on December
+17, 2026, with names and icons from the MapleStory wiki (see "A priority order from a picture"). Mo Xuan still has
+no Skill III node. Erel and Sia get theirs from their Erda Link trackers (see above). Running it again changes nothing unless the sheet did.
 
 ### A better priority order from a tracker sheet
 
@@ -331,7 +334,14 @@ Some guides are images: a grid of skill icons with "lv. N" under each, read left
 GMS orders come from LazyVista's (XseedGames) "Dark Knight 6th Job Optimization GMS" charts, typed in by
 hand on December 17, 2026: "Fragments" and "Energy" (Sol Erda). They come first in `dark_knight.js`, the
 Fragments one as the default, with MapleScouter's two after them. Dark Knight is in the Metumtam importer's
-`-Skip` list so a refresh doesn't drop them. Notes on reading such a chart:
+`-Skip` list so a refresh doesn't drop them.
+
+Kanna and Hayato were done the same way on December 17, 2026. Kanna's chart (will / Lostara, December 16) has the
+3rd skill (Order: Fly Heavenly Arrow) and the 3rd common node (Twilight Bloom). Hayato's (Luminescence, August 29,
+Fragments are the limit, Ring of Restraint lv. 4) has the 3rd common node but is older than the 3rd skill, so
+Misty Echo is a node with `skill3` costs that no order levels yet. Their new nodes, and Kanna's GMS icons for
+Summon Oni, Tengu and Orochi (the old ones were KMS art that didn't match the chart), come from the wiki's
+`<Class>/Skills` page (HEXA Matrix section, images on media.maplestorywiki.net). Notes on reading such a chart:
 
 - Match each icon to a node by its picture (the chart uses the same in-game icons as `data/icons/`), then
   check that every node's levels only go up and end at 30. A chart may jump (Darkness of Grace starts at
@@ -340,6 +350,10 @@ Fragments one as the default, with MapleScouter's two after them. Dark Knight is
 - To make a new order the default for people who already opened the class, put it first and add
   `oldDefaultOrder: "<previous first order id>"` to the class: anyone still on that order who never picked
   one in the Priority box moves to the new first order. An order someone picked themselves stays.
+- When an order is only a rough guide, add `orderWarning: "<text>"` to the class: the planner shows it in a red
+  box above the class name and the Priority box. Lynn has one: after MSEA's balance changes (not in GMS yet)
+  there's no new guide, so its orders are MapleScouter's with Tooth and Claw (the 3rd skill) right after each
+  Beast's Rage step, on Lynn mains' advice (both do about the same damage; Tooth and Claw costs more).
 
 ### Icons
 

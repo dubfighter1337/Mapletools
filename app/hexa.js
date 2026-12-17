@@ -298,6 +298,9 @@
     if (current.importedOn) bits.push(`imported ${esc(current.importedOn)}`);
     if (current.dataNote) bits.push(esc(current.dataNote));
     $('class-meta').innerHTML = bits.join(' · ');
+    // A class whose priority order is only a rough guide says so in red, above the order.
+    $('order-warning').hidden = !current.orderWarning;
+    $('order-warning').textContent = current.orderWarning ? `⚠ ${current.orderWarning}` : '';
     document.title = `${current.name} · HEXA Planner`;
   }
 

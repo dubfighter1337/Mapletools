@@ -57,6 +57,11 @@
   padding: 20px; max-width: 1600px; margin: 0 auto;
 }
 .board-area { min-width: 0; }
+.order-warning {
+  margin: 0 0 14px; padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; line-height: 1.45;
+  color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--danger) 55%, var(--line));
+}
 .board-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
 .class-title { margin: 0; font-size: 26px; }
 .class-meta { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
