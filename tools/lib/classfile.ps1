@@ -1,6 +1,8 @@
 # Shared by the importers: writes data/classes/<id>.js and registers it in data/classes/index.js.
 
 $Utf8NoBom = New-Object Text.UTF8Encoding $false
+# Official GMS names ($GmsNames, Get-GmsName) win over whatever the importer read.
+. (Join-Path $PSScriptRoot 'gms-names.ps1')
 
 function Js([string]$s) { '"' + ($s -replace '\\', '\\' -replace '"', '\"' -replace "`r?`n", '\n') + '"' }
 function Slug([string]$s) { ($s.ToLower() -replace "[^a-z0-9]+", '-').Trim('-') }
@@ -26,8 +28,11 @@ function Write-ClassFile {
   $L.Add("  importedOn: $(Js (Get-Date -Format yyyy-MM-dd)),")
   $L.Add('  nodes: [')
   foreach ($n in $Data.nodes) {
-    $parts = @("id: $(Js $n.id)", "name: $(Js $n.name)")
-    if ($n.Contains('short') -and $n.short -and $n.short -ne $n.name) { $parts += "short: $(Js $n.short)" }
+    $name = $n.name; $short = if ($n.Contains('short')) { $n.short } else { '' }
+    $gms = Get-GmsName $Id $n.id
+    if ($gms) { $name = $gms[0]; $short = $gms[1] }
+    $parts = @("id: $(Js $n.id)", "name: $(Js $name)")
+    if ($short -and $short -ne $name) { $parts += "short: $(Js $short)" }
     if ($n.Contains('nameKo') -and $n.nameKo) { $parts += "nameKo: $(Js $n.nameKo)" }
     $parts += "group: $(Js $n.group)"
     if ($n.Contains('role') -and $n.role) { $parts += "role: $(Js $n.role)" }

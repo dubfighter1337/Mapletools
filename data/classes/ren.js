@@ -25,7 +25,7 @@ MapleData.addClass({
     { id: "5c", name: "HEXA Stat III", group: "stat", role: "HEXA Stat", max: 20, icon: "data/icons/ren/5c.png" },
     { id: "4b", name: "Sol Hecate", short: "Hecate", group: "common", role: "Common", max: 30, icon: "data/icons/common/sol-hecate.png", cost: "common" },
     { id: "6a", name: "Lotus Flower", short: "Lotus", group: "common", role: "Common III", max: 30, icon: "data/icons/ren/6a.png", cost: "common3" },
-    { id: "7a", name: "Thousandfold Slash", short: "Thousand Slash", group: "skill", role: "Skill III", max: 30, icon: "data/icons/ren/7a.png", cost: "skill3" },
+    { id: "7a", name: "Rising Azure Dragon: Creation Asunder", short: "Creation Asunder", group: "skill", role: "Skill III", max: 30, icon: "data/icons/ren/7a.png", cost: "skill3" },
   ],
   // Each step: [node id, target level] or [node id, target level, "note"]. Listed in upgrade order.
   orders: [

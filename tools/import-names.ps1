@@ -35,9 +35,9 @@ param(
   },
   # '<class id>.<node id>' -> name, where the sheet puts a skill on the wrong node. Kaiser: the sheet swaps
   # Inferno Breath and Stone Dragon between Mastery 3 and 4; the game data (the Korean names) has Inferno Breath
-  # alone and Wing Beat with Stone Dragon (Petrified). Mercedes: the sheet's "Varian Surge" isn't the GMS name of
-  # its 3rd skill; the v.273 patch notes and the wiki say Glory of Belit / Stampede of Belit.
-  [hashtable]$Override = @{ 'kaiser.masteryCore3' = 'Inferno Breath'; 'kaiser.masteryCore4' = 'Wing Beat / Stone Dragon'; 'mercedes.skillCore3' = 'Stampede of Belit / Glory of Belit' },
+  # alone and Wing Beat with Stone Dragon (Petrified). Official GMS names in lib/gms-names.ps1 (every 3rd skill
+  # and 3rd common node, from Nexon's patch notes) win over both the sheet and this list.
+  [hashtable]$Override = @{ 'kaiser.masteryCore3' = 'Inferno Breath'; 'kaiser.masteryCore4' = 'Wing Beat / Stone Dragon' },
   # Print the changes, write nothing.
   [switch]$DryRun
 )
@@ -242,6 +242,13 @@ for ($r = $head.row + 1; $r -le $head.row + 200; $r++) {
     }
   }
   foreach ($k in $Override.Keys) { if ($k -like "$id.*") { $new[$k.Substring($id.Length + 1)] = $Override[$k] } }
+  # Official GMS names (lib/gms-names.ps1) win, with their own short label when they give one.
+  $gmsShort = @{}
+  foreach ($k in $GmsNames.Keys) {
+    if ($k -notlike "$id.*") { continue }
+    $nid = $k.Substring($id.Length + 1); $g = Get-GmsName $id $nid
+    $new[$nid] = $g[0]; if ($GmsNames[$k] -match '\|') { $gmsShort[$nid] = $g[1] }
+  }
 
   # Write: name = the sheet's name; short (the label under the node) = its first part when it lists several,
   # or the old label when that part is one word it starts with ("Basic" of "Basic / Scarlet / Gust / Abyssal
@@ -259,6 +266,7 @@ for ($r = $head.row + 1; $r -le $head.row + 200; $r++) {
       $was = if ($m.Groups['short'].Value) { $m.Groups['short'].Value } else { ($old -replace '^HEXA\s+', '' -split ' / ')[0] }
       if (($short -notmatch ' ' -and $was.StartsWith("$short ")) -or $short.StartsWith("$($was):")) { $short = $was }
     }
+    if ($gmsShort.ContainsKey($nid)) { $short = $gmsShort[$nid] }
     if ($old -ne $name -or $m.Groups['short'].Value -ne $short) { $script:changes += ("    {0,-13} {1,-40} -> {2}" -f $nid, $old, $name) }
     $line = "    { id: $(Js $nid), name: $(Js $name)"
     if ($short) { $line += ", short: $(Js $short)" }

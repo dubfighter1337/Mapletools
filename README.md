@@ -302,11 +302,17 @@ Classes the sheet doesn't have yet (Lethe), and placeholders in it ("Skill 3", "
 When the sheet names a 3rd skill ("Skill 3") for a class that has no Skill III node, the script adds one
 (`skillCore3`, cost `skill3`, with `data/icons/<id>/skillCore3.png` as its icon if that file exists): MapleScouter's
 data has none for Mercedes, so its 3rd skill comes from here and isn't in Mercedes's priority orders. The sheet
-calls it "Varian Surge", which isn't its GMS name: `-Override` sets Stampede of Belit / Glory of Belit (v.273
-patch notes, MapleStory wiki), and the icon is the wiki's. Kanna, Hayato, Lynn and Mo Xuan are in neither source (the
+calls it "Varian Surge", which isn't its GMS name: the official names list (below) makes it Stampede of Belit /
+Glory of Belit, and the icon is the wiki's. Kanna, Hayato, Lynn and Mo Xuan are in neither source (the
 sheet says "Skill 3"), so their 3rd skill and 3rd common node were added by hand on December 17, 2026, with
 names and icons from the MapleStory wiki (see "A priority order from a picture"). Lynn's and Mo Xuan's 3rd common
 node (Ring of Samsara) and Mo Xuan's 3rd skill aren't in any order yet. Erel and Sia get theirs from their Erda Link trackers (see above). Running it again changes nothing unless the sheet did.
+
+Official GMS names win over all of that: `tools/lib/gms-names.ps1` lists every class's 3rd skill (Nexon's v.273
+patch notes) and 3rd common node (v.271 patch notes), plus Lethe's nodes (MapleStory wiki; Lethe isn't in the sheet).
+`import-names.ps1` and every importer that writes a class file apply it, so re-importing can't bring back the
+pre-release names (Hero's "Rage Explosion" is Exquisite Wrath in GMS). Add a line there when GMS names a skill
+differently from our sources: `'<class id>.<node id>' = 'Name'`, or `'Name|Short label'`.
 
 ### A better priority order from a tracker sheet
 
@@ -327,7 +333,7 @@ fixes one it can't place). A skill on its own list in the sheet (Sol Janus) stay
 come from `data/hexa-costs.js` as for every class. Add a class done this way to the Metumtam importer's
 `-Skip` list, or a Metumtam refresh would replace the sheet's order with MapleScouter's.
 
-Wind Archer used this from 2026-12-03 to 2026-12-16 (the example above). That sheet has no Sylph's Breath, the
+Wind Archer used this from 2026-12-03 to 2026-12-16 (the example above). That sheet has no Sylvan Breath, the
 3rd skill, so since the 3rd skill went live Wind Archer is back on MapleScouter's orders, which have it.
 
 ### A priority order from a picture
@@ -346,7 +352,7 @@ Summon Oni, Tengu and Orochi (the old ones were KMS art that didn't match the ch
 `<Class>/Skills` page (HEXA Matrix section, images on media.maplestorywiki.net). Notes on reading such a chart:
 
 - Match each icon to a node by its picture (the chart uses the same in-game icons as `data/icons/`), then
-  check that every node's levels only go up and end at 30. A chart may jump (Darkness of Grace starts at
+  check that every node's levels only go up and end at 30. A chart may jump (Darkness's Grace starts at
   "lv. 3"; Gungnir's Descent goes 9 -> 15), and the planner takes a jump as one step.
 - HEXA Stat tiles: "Unlock" is level 1, "Until N" is level N and "Max it" is 20, each with a note.
 - To make a new order the default for people who already opened the class, put it first and add
