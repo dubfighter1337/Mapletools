@@ -2,14 +2,15 @@
 // Skill names: GMS names from the HEXA Matrix Progress Tracker sheet (tools/import-names.ps1 on 2026-12-05).
 // Safe to edit by hand; see README.md ("Adding or changing data").
 // 3rd skill (2026-12-17): Tooth and Claw, name and icon from the MapleStory wiki. It's leveled right after each
-// Beast's Rage step, on Lynn mains' advice after MSEA's balance changes. Lynn is in import-metumtam.ps1's -Skip list.
+// Beast's Rage step, on Lynn mains' advice after MSEA's balance changes. 3rd common node: Ring of Samsara (wiki too),
+// not in the orders yet. Lynn is in import-metumtam.ps1's -Skip list.
 MapleData.addClass({
   id: "lynn",
   name: "Lynn",
   system: "hexa",
   category: "Mage",
   dataVersion: "Metumtam v5 · MapleScouter 2026-09-11 · 3rd skill added 2026-12-17",
-  dataNote: "Priority from MapleScouter via Metumtam, with the 3rd skill (Tooth and Claw) leveled alongside Beast's Rage. Skill names are GMS names from a HEXA tracker sheet and the MapleStory wiki.",
+  dataNote: "Priority from MapleScouter via Metumtam, with the 3rd skill (Tooth and Claw) leveled alongside Beast's Rage. The 3rd common node (Ring of Samsara) isn't in the orders yet. Skill names are GMS names from a HEXA tracker sheet and the MapleStory wiki.",
   // Shown in red above the priority order.
   orderWarning: "This order is a guideline, not 100% accurate. MSEA's Lynn balance changes moved damage around a lot, GMS doesn't have them yet, and there's no new HEXA guide for it. Advice from Lynn mains: level Tooth and Claw (the 3rd skill) alongside Beast's Rage (about the same damage, but Tooth and Claw costs more), and level Masteries I to III about equally.",
   importedFrom: "https://darealshekel.github.io/Metumtam/data.js",
@@ -28,6 +29,7 @@ MapleData.addClass({
     { id: "reinCore4", name: "Nature's Grace", nameKo: "자연의 은혜", group: "boost", role: "Boost", max: 30, icon: "data/icons/lynn/reinCore4.png", cost: "boost" },
     { id: "generalCore1", name: "Sol Janus: Dawn / Sol Janus: Twilight", short: "Sol Janus", group: "common", role: "Common", max: 30, icon: "data/icons/common/sol-janus.png", cost: "common" },
     { id: "generalCore2", name: "Sol Hecate: Styx / Charon / Phlegethon", short: "Sol Hecate", group: "common", role: "Common", max: 30, icon: "data/icons/common/sol-hecate.png", cost: "common" },
+    { id: "generalCore3", name: "Ring of Samsara", group: "common", role: "Common III", max: 30, icon: "data/icons/lynn/generalCore3.png", cost: "common3" },
     { id: "hexaStat1", name: "HEXA Stat I", group: "stat", role: "HEXA Stat", max: 20, icon: "data/icons/common/hexa-stat-1.png" },
     { id: "hexaStat2", name: "HEXA Stat II", group: "stat", role: "HEXA Stat", max: 20, icon: "data/icons/common/hexa-stat-2.png" },
     { id: "hexaStat3", name: "HEXA Stat III", group: "stat", role: "HEXA Stat", max: 20, icon: "data/icons/common/hexa-stat-3.png" },

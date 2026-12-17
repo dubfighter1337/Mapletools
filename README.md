@@ -272,7 +272,7 @@ powershell -ExecutionPolicy Bypass -File tools\import-metumtam.ps1
 powershell -ExecutionPolicy Bypass -File tools\import-metumtam.ps1 -Only kain,lara
 ```
 
-It skips `hoyoung`, `ren`, `erel`, `sia`, `dark_knight`, `kanna`, `hayato` and `lynn` (they have their own sources or orders; change
+It skips `hoyoung`, `ren`, `erel`, `sia`, `dark_knight`, `kanna`, `hayato`, `lynn` and `mo_xuan` (they have their own sources or orders; change
 with `-Skip`), downloads
 icons it doesn't have yet, adds Sol Janus (not in Metumtam's orders), and treats each HEXA Stat step as
 "level that stat node to 20". Metumtam's names are KMS translations (third skill nodes only have a
@@ -301,10 +301,10 @@ holds the spelling fixes ("Imortal" -> "Immortal"), and `-DryRun` prints the cha
 Classes the sheet doesn't have yet (Lethe), and placeholders in it ("Skill 3", "TBD"), keep their old names.
 When the sheet names a 3rd skill ("Skill 3") for a class that has no Skill III node, the script adds one
 (`skillCore3`, cost `skill3`, no icon yet): MapleScouter's data has none for Mercedes, so its Varian Surge
-comes from here and isn't in Mercedes's priority orders. Kanna, Hayato and Lynn are in neither source (the sheet
-says "Skill 3"), so their 3rd skill (and Kanna's and Hayato's 3rd common node) was added by hand on December
-17, 2026, with names and icons from the MapleStory wiki (see "A priority order from a picture"). Mo Xuan still has
-no Skill III node. Erel and Sia get theirs from their Erda Link trackers (see above). Running it again changes nothing unless the sheet did.
+comes from here and isn't in Mercedes's priority orders. Kanna, Hayato, Lynn and Mo Xuan are in neither source (the
+sheet says "Skill 3"), so their 3rd skill and 3rd common node were added by hand on December 17, 2026, with
+names and icons from the MapleStory wiki (see "A priority order from a picture"). Lynn's and Mo Xuan's 3rd common
+node (Ring of Samsara) and Mo Xuan's 3rd skill aren't in any order yet. Erel and Sia get theirs from their Erda Link trackers (see above). Running it again changes nothing unless the sheet did.
 
 ### A better priority order from a tracker sheet
 

@@ -22,8 +22,8 @@ param(
   # one until 2026-12-16; that sheet has no 3rd skill, so it's back on MapleScouter's orders. Dark Knight has
   # LazyVista's GMS orders typed in by hand (2026-12-17) next to MapleScouter's, so it's skipped too, and so are
   # Kanna and Hayato (chart orders typed in by hand, plus their 3rd skill and 3rd common node) and Lynn (3rd skill
-  # added by hand next to Beast's Rage), all 2026-12-17.
-  [string[]]$Skip = @('hoyoung', 'ren', 'erel', 'sia', 'dark_knight', 'kanna', 'hayato', 'lynn')
+  # added by hand next to Beast's Rage), all 2026-12-17. Mo Xuan has its 3rd skill and 3rd common node added by hand.
+  [string[]]$Skip = @('hoyoung', 'ren', 'erel', 'sia', 'dark_knight', 'kanna', 'hayato', 'lynn', 'mo_xuan')
 )
 
 $ErrorActionPreference = 'Stop'
