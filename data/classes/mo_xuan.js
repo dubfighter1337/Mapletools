@@ -11,6 +11,7 @@ MapleData.addClass({
   category: "Pirate",
   dataVersion: "Metumtam v5 · MapleScouter 2026-09-11",
   dataNote: "Priority from MapleScouter via Metumtam. The 3rd skill (Supreme Divine Assault) and the 3rd common node (Ring of Samsara) aren't in the orders yet: MapleScouter's data has neither. Skill names are GMS names from a HEXA tracker sheet and the MapleStory wiki.",
+  orderWarning: "The community is still data mining the most efficient skill order with the new 3rd skill, so this order isn't final. Leveling Supreme Divine Assault (the 3rd skill) to 1 is always correct; these orders don't have it yet.",
   importedFrom: "https://darealshekel.github.io/Metumtam/data.js",
   importedOn: "2026-10-30",
   namesFrom: "https://docs.google.com/spreadsheets/d/1tAqL-CsoV73_lJHcJ6SJyDT9BRJaoW6k_Nb2e_P9jhk/edit",

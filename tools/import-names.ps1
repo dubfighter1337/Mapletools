@@ -35,8 +35,9 @@ param(
   },
   # '<class id>.<node id>' -> name, where the sheet puts a skill on the wrong node. Kaiser: the sheet swaps
   # Inferno Breath and Stone Dragon between Mastery 3 and 4; the game data (the Korean names) has Inferno Breath
-  # alone and Wing Beat with Stone Dragon (Petrified).
-  [hashtable]$Override = @{ 'kaiser.masteryCore3' = 'Inferno Breath'; 'kaiser.masteryCore4' = 'Wing Beat / Stone Dragon' },
+  # alone and Wing Beat with Stone Dragon (Petrified). Mercedes: the sheet's "Varian Surge" isn't the GMS name of
+  # its 3rd skill; the v.273 patch notes and the wiki say Glory of Belit / Stampede of Belit.
+  [hashtable]$Override = @{ 'kaiser.masteryCore3' = 'Inferno Breath'; 'kaiser.masteryCore4' = 'Wing Beat / Stone Dragon'; 'mercedes.skillCore3' = 'Stampede of Belit / Glory of Belit' },
   # Print the changes, write nothing.
   [switch]$DryRun
 )

@@ -11,6 +11,7 @@ MapleData.addClass({
   category: "Mage",
   dataVersion: "Lostara chart 2026-12-16 · Metumtam v5 · MapleScouter 2026-09-11",
   dataNote: "GMS priority from will (Lostara)'s Kanna chart of December 16, 2026, with the 3rd skill (Order: Fly Heavenly Arrow) and the 3rd common node (Twilight Bloom). The MapleScouter orders come via Metumtam, are calculated with KMS data and have neither. Skill names are GMS names from a HEXA tracker sheet and the MapleStory wiki.",
+  orderWarning: "The community is still data mining the most efficient skill order with the new 3rd skill, so this order isn't final. Leveling Order: Fly Heavenly Arrow (the 3rd skill) to 1 is always correct.",
   // People still on this order never picked one themselves: they move to the new default (the first order).
   oldDefaultOrder: "scouter-fragments",
   importedFrom: "https://darealshekel.github.io/Metumtam/data.js",

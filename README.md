@@ -300,8 +300,10 @@ Beat with Stone Dragon. A node whose name lists several skills shows the first o
 holds the spelling fixes ("Imortal" -> "Immortal"), and `-DryRun` prints the changes without writing them.
 Classes the sheet doesn't have yet (Lethe), and placeholders in it ("Skill 3", "TBD"), keep their old names.
 When the sheet names a 3rd skill ("Skill 3") for a class that has no Skill III node, the script adds one
-(`skillCore3`, cost `skill3`, no icon yet): MapleScouter's data has none for Mercedes, so its Varian Surge
-comes from here and isn't in Mercedes's priority orders. Kanna, Hayato, Lynn and Mo Xuan are in neither source (the
+(`skillCore3`, cost `skill3`, with `data/icons/<id>/skillCore3.png` as its icon if that file exists): MapleScouter's
+data has none for Mercedes, so its 3rd skill comes from here and isn't in Mercedes's priority orders. The sheet
+calls it "Varian Surge", which isn't its GMS name: `-Override` sets Stampede of Belit / Glory of Belit (v.273
+patch notes, MapleStory wiki), and the icon is the wiki's. Kanna, Hayato, Lynn and Mo Xuan are in neither source (the
 sheet says "Skill 3"), so their 3rd skill and 3rd common node were added by hand on December 17, 2026, with
 names and icons from the MapleStory wiki (see "A priority order from a picture"). Lynn's and Mo Xuan's 3rd common
 node (Ring of Samsara) and Mo Xuan's 3rd skill aren't in any order yet. Erel and Sia get theirs from their Erda Link trackers (see above). Running it again changes nothing unless the sheet did.
@@ -351,9 +353,12 @@ Summon Oni, Tengu and Orochi (the old ones were KMS art that didn't match the ch
   `oldDefaultOrder: "<previous first order id>"` to the class: anyone still on that order who never picked
   one in the Priority box moves to the new first order. An order someone picked themselves stays.
 - When an order is only a rough guide, add `orderWarning: "<text>"` to the class: the planner shows it in a red
-  box above the class name and the Priority box. Lynn has one: after MSEA's balance changes (not in GMS yet)
-  there's no new guide, so its orders are MapleScouter's with Tooth and Claw (the 3rd skill) right after each
-  Beast's Rage step, on Lynn mains' advice (both do about the same damage; Tooth and Claw costs more).
+  box above the class name and the Priority box, and the importers keep that line when they rewrite the file.
+  Kanna, Hayato, Lynn, Mo Xuan, Erel and Sia have one (December 17, 2026): the community is still working out
+  the most efficient order with the 3rd skill, but leveling it to 1 is always correct. Lynn's also says its
+  orders are only a guideline: after MSEA's balance changes (not in GMS yet) there's no new guide, so they're
+  MapleScouter's with Tooth and Claw right after each Beast's Rage step, on Lynn mains' advice (both do about
+  the same damage; Tooth and Claw costs more).
 
 ### Icons
 

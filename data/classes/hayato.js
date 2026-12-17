@@ -11,6 +11,7 @@ MapleData.addClass({
   category: "Warrior",
   dataVersion: "Luminescence chart 2026-08-29 · Metumtam v5 · MapleScouter 2026-09-11",
   dataNote: "GMS priority from Luminescence's Hayato chart (August 29, 2026; Fragments are the limit, Ring of Restraint lv. 4), with the 3rd common node (Twilight Bloom). The chart is older than the 3rd skill (Misty Echo), so no order has it yet. HEXA Stat: Main Stat, Attack Power, Critical Damage on all three. The MapleScouter orders come via Metumtam and are calculated with KMS data. Skill names are GMS names from a HEXA tracker sheet and the MapleStory wiki.",
+  orderWarning: "The community is still data mining the most efficient skill order with the new 3rd skill, so this order isn't final. Leveling Misty Echo (the 3rd skill) to 1 is always correct; this order doesn't have it yet.",
   // People still on this order never picked one themselves: they move to the new default (the first order).
   oldDefaultOrder: "scouter-fragments",
   importedFrom: "https://darealshekel.github.io/Metumtam/data.js",

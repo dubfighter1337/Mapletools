@@ -7,6 +7,7 @@ MapleData.addClass({
   category: "Mage",
   dataVersion: "2.4",
   dataNote: "Stellar Remnants Added. Progression will update soon(tm).",
+  orderWarning: "The community is still data mining the most efficient skill order with the new 3rd skill, so this order isn't final. Leveling Stellar Remnants (the 3rd skill) to 1 is always correct; the Vinny Prog order doesn't have it yet.",
   importedFrom: "https://docs.google.com/spreadsheets/d/1dOIP089yZPlNF7AeGT4S-tI8j2Xflu6bAhvY0WGVlhA/edit",
   importedOn: "2026-12-17",
   nodes: [

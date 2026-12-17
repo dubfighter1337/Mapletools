@@ -19,6 +19,9 @@ function Write-ClassFile {
   if ($Category) { $L.Add("  category: $(Js $Category),") }
   $L.Add("  dataVersion: $(Js $Data.version),")
   if ($Data.note) { $L.Add("  dataNote: $(Js $Data.note),") }
+  # orderWarning (the red box above the priority order) is added by hand: keep it when re-importing.
+  $old = Join-Path $Root "data/classes/$Id.js"
+  if (Test-Path $old) { foreach ($w in @(Get-Content -Encoding UTF8 $old | Where-Object { $_ -match '^  orderWarning: ' })) { $L.Add($w) } }
   $L.Add("  importedFrom: $(Js $From),")
   $L.Add("  importedOn: $(Js (Get-Date -Format yyyy-MM-dd)),")
   $L.Add('  nodes: [')

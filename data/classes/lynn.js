@@ -12,7 +12,7 @@ MapleData.addClass({
   dataVersion: "Metumtam v5 · MapleScouter 2026-09-11 · 3rd skill added 2026-12-17",
   dataNote: "Priority from MapleScouter via Metumtam, with the 3rd skill (Tooth and Claw) leveled alongside Beast's Rage. The 3rd common node (Ring of Samsara) isn't in the orders yet. Skill names are GMS names from a HEXA tracker sheet and the MapleStory wiki.",
   // Shown in red above the priority order.
-  orderWarning: "This order is a guideline, not 100% accurate. MSEA's Lynn balance changes moved damage around a lot, GMS doesn't have them yet, and there's no new HEXA guide for it. Advice from Lynn mains: level Tooth and Claw (the 3rd skill) alongside Beast's Rage (about the same damage, but Tooth and Claw costs more), and level Masteries I to III about equally.",
+  orderWarning: "The community is still data mining the most efficient skill order with the new 3rd skill, so this order isn't final. Leveling Tooth and Claw (the 3rd skill) to 1 is always correct. This order is also only a guideline, not 100% accurate: MSEA's Lynn balance changes moved damage around a lot, GMS doesn't have them yet, and there's no new HEXA guide for it. Advice from Lynn mains: level Tooth and Claw alongside Beast's Rage (about the same damage, but Tooth and Claw costs more), and level Masteries I to III about equally.",
   importedFrom: "https://darealshekel.github.io/Metumtam/data.js",
   importedOn: "2026-10-30",
   namesFrom: "https://docs.google.com/spreadsheets/d/1tAqL-CsoV73_lJHcJ6SJyDT9BRJaoW6k_Nb2e_P9jhk/edit",

@@ -7,6 +7,7 @@ MapleData.addClass({
   category: "Warrior",
   dataVersion: "1.5",
   dataNote: "Geis of Lugh Added. Progression will update soon(tm).",
+  orderWarning: "The community is still data mining the most efficient skill order with the new 3rd skill, so this order isn't final. Leveling Geis of Lugh (the 3rd skill) to 1 is always correct; the Vinny Prog order doesn't have it yet.",
   importedFrom: "https://docs.google.com/spreadsheets/d/1N7pKMWa8cscPa_MtbiqRQNycCR8jbemKoyla1Z-mgto/edit",
   importedOn: "2026-12-17",
   nodes: [
