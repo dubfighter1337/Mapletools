@@ -5,7 +5,7 @@ MapleData.addClass({
   name: "Sia Astelle",
   system: "erdaLink",
   category: "Mage",
-  dataVersion: "2.3",
+  dataVersion: "2.4",
   dataNote: "Stellar Remnants Added. Progression will update soon(tm).",
   importedFrom: "https://docs.google.com/spreadsheets/d/1dOIP089yZPlNF7AeGT4S-tI8j2Xflu6bAhvY0WGVlhA/edit",
   importedOn: "2026-12-17",
@@ -95,7 +95,7 @@ MapleData.addClass({
   ],
   // Each step: [node id, target level] or [node id, target level, "note"]. Listed in upgrade order.
   orders: [
-    { id: "vinny-prog-2-3", name: "Vinny Prog 2.3", steps: [
+    { id: "vinny-prog-2-4", name: "Vinny Prog 2.4", steps: [
       ["sol-janus",1,"Goal: Unlock M1 Ray"],
       ["luk-1",1,"200 luk (D) + (mains) Sol Janus or (mules) 2% normal dmg (L)"],
       ["m1",1,"M1: Ray"],

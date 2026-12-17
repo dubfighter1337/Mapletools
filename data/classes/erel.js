@@ -5,7 +5,7 @@ MapleData.addClass({
   name: "Erel Light",
   system: "erdaLink",
   category: "Warrior",
-  dataVersion: "1.4",
+  dataVersion: "1.5",
   dataNote: "Geis of Lugh Added. Progression will update soon(tm).",
   importedFrom: "https://docs.google.com/spreadsheets/d/1N7pKMWa8cscPa_MtbiqRQNycCR8jbemKoyla1Z-mgto/edit",
   importedOn: "2026-12-17",
@@ -95,7 +95,7 @@ MapleData.addClass({
   ],
   // Each step: [node id, target level] or [node id, target level, "note"]. Listed in upgrade order.
   orders: [
-    { id: "vinny-prog-1-4", name: "Vinny Prog 1.4", steps: [
+    { id: "vinny-prog-1-5", name: "Vinny Prog 1.5", steps: [
       ["sol-janus",1,"Goal: Unlock M1 Spear of Lugh"],
       ["dex-1",1,"200 DEX (D) + (mains) Sol Janus or (mules) 2% normal dmg (L)"],
       ["m1",1,"M1: SoL"],
