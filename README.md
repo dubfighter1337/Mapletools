@@ -144,6 +144,38 @@ The Event page (the Challenger World 4, Day 0 checklist, ticked per player) was 
 `data/events.js` as of commit `38c7532`. For a new event, bring those back, put the new checklist in
 `data/events.js` with a new `id`, and add the page to `TOOLS` in `app/site.js` again.
 
+## Moving to a new address (domain)
+
+Browsers keep saved data per address, so the site on a new address starts empty for everyone. Some of that
+data exists nowhere else: HEXA planner levels (never stored in accounts), the characters, bosses and dailies of
+people who aren't logged in, and logins without a PIN (only a code in the browser). `app/move.js`, loaded first
+on every page, carries all of it over. It does nothing until `TO` in it is set. Tested on December 17, 2026 with
+two local addresses: opening the new address first fetched the data from the old one; a later visit to the old
+address only filled in what was missing (newer changes on the new address stayed); a made-up link with data
+that didn't come from the old address was ignored.
+
+How it works once switched on: the old address forwards every visit to the same page on the new one, with the
+browser's MapleTools data (every `mapletools-*` / `maple-*` key) packed into the link after `#`, which is never
+sent to any server. The new address stores it (the first time it replaces what's there, later it only fills in
+what's missing), takes it out of the address bar and reloads. Someone who opens the new address first is sent to
+the old one once and comes straight back with their data. The old address keeps its copy as a backup.
+
+On switch day:
+1. Register the domain (Cloudflare Registrar, or Porkbun if Cloudflare doesn't sell the ending).
+2. Serve the site on the new address while the old one keeps running: Cloudflare Pages connected to this GitHub
+   repo (free, no build command, output folder = the repo root), with the domain as its custom domain. Don't set a
+   custom domain on this repo's GitHub Pages: GitHub would then redirect the old address itself, before
+   `move.js` can send the data. (If the domain has to be on GitHub Pages after all, the sending has to happen
+   from a small page in another repo on `dubfighter1337.github.io`, the same address for the browser.)
+3. Set `TO` in `app/move.js` to the new address, ending in `/`, run `tools\bump-version.ps1` and publish. Both
+   addresses serve the same files.
+4. Check it: open the old address in a browser that has saved data (it should land on the new address with
+   everything there), and the new address in a fresh browser profile.
+5. Leave the old address up for months (it only forwards) and change links (Discord, etc.) to the new one.
+
+Nothing else depends on the address: the Firebase database (logins are stored there, not in Firebase's own
+login system) and the lookup relay work from any address. If the Firebase API key was given website
+restrictions in Google Cloud, add the new domain there.
 ## Upcoming patches
 
 Patch changes can be prepared in the data and switched on later in `data/patches.js`. v.272
@@ -438,6 +470,7 @@ bosses.html           Boss Schedule
 planner.html          Boss Planner
 dailies.html          Dailies
 app/site.js, site.css    shared menu, helpers and styles
+app/move.js              carries saved browser data over to a new address (off until switched on)
 app/party.js          logins, accounts and parties (local, or live via Firebase): the doc every page reads
 party.html            Party page (app/partypage.js, partypage.css)
 admin.html            admin page, Google sign-in (app/admin.js, admin.css)
