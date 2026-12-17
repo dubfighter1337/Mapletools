@@ -3,6 +3,7 @@
 MapleData.bossParty = {
   black_mage: { hard: 6, extreme: 6 },
   jupiter: { normal: 3, hard: 3 },
+  bellona: { easy: 3, normal: 3, hard: 3 },
   kaling: { easy: 6, normal: 6, hard: 6, extreme: 6 },
   first_adversary: { easy: 3, normal: 3, hard: 3, extreme: 3 },
   kalos: { easy: 6, normal: 6, chaos: 6, extreme: 6 },
@@ -27,7 +28,7 @@ MapleData.bossParty = {
   pierre: { chaos: 6 },
   von_bon: { chaos: 6 },
   crimson_queen: { chaos: 6 },
-  cygnus: { easy: 6, normal: 6 },
+  cygnus: { normal: 6 },
   pink_bean: { chaos: 6 },
   hilla: { hard: 6 },
 };

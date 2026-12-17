@@ -24,6 +24,7 @@ $Api = 'https://maplestorywiki.net/api.php'
 $Files = @{
   # weekly and monthly bosses
   'bosses/black_mage' = 'Mobicon_Black_Mage.png'; 'bosses/jupiter' = 'Mobicon_Jupiter.png'; 'bosses/baldrix' = 'Mobicon_Baldrix.png'
+  'bosses/bellona' = 'Mobicon_Bellona.png'
   'bosses/limbo' = 'Mobicon_Limbo_Enlightened_by_Truth.png'; 'bosses/malefic_star' = 'Mobicon_Malefic_Star.png'
   'bosses/kaling' = 'Mobicon_Kaling.png'; 'bosses/first_adversary' = 'Mobicon_First_Adversary.png'; 'bosses/kalos' = 'Mobicon_Kalos_the_Guardian.png'
   'bosses/seren' = 'Mobicon_Chosen_Seren.png'; 'bosses/verus_hilla' = 'Mobicon_Verus_Hilla.png'; 'bosses/darknell' = 'Mobicon_Guard_Captain_Darknell.png'

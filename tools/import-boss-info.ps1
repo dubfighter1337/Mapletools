@@ -28,8 +28,16 @@ $Ids = @{
   'Will' = 'will'; 'Gloom' = 'gloom'; 'Verus Hilla' = 'verus_hilla'; 'Darknell' = 'darknell'; 'Black Mage' = 'black_mage'
   'Chosen Seren' = 'seren'; 'Kalos the Guardian' = 'kalos'; 'First Adversary' = 'first_adversary'; 'Kaling' = 'kaling'
   'Malefic Star' = 'malefic_star'; 'Limbo' = 'limbo'; 'Baldrix' = 'baldrix'; 'Jupiter' = 'jupiter'
-  'Princess No' = 'princess_no'; 'Akechi Mitsuhide' = 'akechi'
+  'Princess No' = 'princess_no'; 'Akechi Mitsuhide' = 'akechi'; 'Bellona' = 'bellona'
 }
+# Bosses the sheet doesn't have yet: used until it does. Bellona (v.273): the MapleStory wiki's Bellona/Monster
+# page, December 17, 2026: level 280, SAC 400 / 450 / 550, HP = phase 1 + phase 2 (the wiki marks it estimated).
+$Fallback = [ordered]@{
+  'bellona:easy'   = 'level: 280, hp: 779000000000000, sac: 400'
+  'bellona:normal' = 'level: 280, hp: 4122000000000000, sac: 450'
+  'bellona:hard'   = 'level: 280, hp: 13716000000000000, sac: 550'
+}
+$FallbackNote = 'Bellona: from the MapleStory wiki until this sheet has her (HP estimated).'
 
 # Difficulties per boss id, in order, read from data/bosses.js ("modes: { Easy: ..., Normal: ... }").
 $modes = @{}
@@ -96,6 +104,12 @@ foreach ($r in ($byRow.Keys | Sort-Object)) {
 }
 
 $noteText = ($notes -split "`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ }) -join ' '
+$usedFallback = $false
+foreach ($k in $Fallback.Keys) {
+  if (@($lines | Where-Object { $_ -like "  '$k':*" }).Count) { continue }
+  $lines += "  '$k': { $($Fallback[$k]) },"; $usedFallback = $true
+}
+if ($usedFallback) { $noteText = "$noteText $FallbackNote".Trim() }
 $out = @(
   '// Boss stats per difficulty from the party''s boss info sheet (tools/import-boss-info.ps1 writes this file).'
   '// level: the boss level, or one per phase. hp: 100% HP. arc / sac: Arcane or Sacred Force needed (sac per'

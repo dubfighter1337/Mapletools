@@ -128,7 +128,9 @@ A grid of every weekly and monthly boss with its level, HP, Force needed and cry
 boss shows the rest: level per phase, entry level, Arcane steps or Sacred rule, party size, time limit, deaths
 allowed, crystal per party size, and the drops that matter: gear (signature items), the boss's own items, equipment
 boxes, Boss Ring Boxes, Sol Erda and Whisper crystals. The numbers come from:
-- `data/boss-info.js`: the party's boss info sheet (`tools\import-boss-info.ps1`).
+- `data/boss-info.js`: the party's boss info sheet (`tools\import-boss-info.ps1`). A boss the sheet doesn't have yet
+  can be filled in by hand in the script's `Fallback` list until it does: Bellona (v.273) is, from the wiki's Bellona
+  page (level 280, SAC 400 / 450 / 550, HP = both phases, which the wiki marks as estimated).
 - `data/boss-details.js` and `data/icons/items`: the MapleStory wiki (`tools\import-boss-wiki.ps1`), Heroic
   worlds only, and only those drops (the filter is in the script). Run it again after a patch for new drops.
 - `data/boss-party.js`: the most players per difficulty, from the same wiki run (Extreme Lotus 2, the Grandis
@@ -150,8 +152,9 @@ Patch changes can be prepared in the data and switched on later in `data/patches
   Boss Planner and appear under Daily Bosses on the Dailies page).
 - Monster Park Extreme is removed; the weekly "Extreme Monster Parker" quest and buying Extreme Momo are added.
 - Ursus becomes once a day with 2x mesos all day (the Ursus countdown disappears).
-- Weekly and monthly bosses get a 20 minute time limit and most lose about a third of their HP
-  (`MapleData.patchBossChanges` in the same file; Boss Info shows the new HP and time).
+- Weekly and monthly bosses get a 20 minute time limit (`MapleData.patchBossChanges` in the same file) and most
+  lose about a third of their HP. The boss info sheet has the new HP since December 17, 2026 (checked against
+  the MapleStory wiki), so `data/boss-info.js` has it and no cut is applied on top any more.
 
 ### Character lookup (Nexon rankings relay)
 

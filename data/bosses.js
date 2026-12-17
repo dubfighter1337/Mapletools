@@ -8,6 +8,8 @@
 MapleData.bosses = [
   { id: 'black_mage', name: 'Black Mage', reset: 'monthly', aliases: ['BM'], modes: { Hard: 4500000000, Extreme: 18000000000 } },
   { id: 'jupiter', name: 'Jupiter', symbol: ['gsac', 1], modes: { Normal: 2965000000, Hard: 5953000000 } },
+  // Bellona (v.273, December 16, 2026): prices from the MapleStory wiki's GMS v.273 table x5 (Heroic).
+  { id: 'bellona', name: 'Bellona', modes: { Easy: 1165000000, Normal: 1730400000, Hard: 4135000000 } },
   { id: 'kaling', name: 'Kaling', symbol: ['sac', 3], modes: { Easy: 1031250000, Normal: 1506500000, Hard: 2990000000, Extreme: 6026000000 } },
   { id: 'first_adversary', name: 'First Adversary', symbol: ['sac', 2], aliases: ['Adversary'], modes: { Easy: 985000000, Normal: 1365000000, Hard: 2940000000, Extreme: 5880000000 } },
   { id: 'kalos', name: 'Kalos', symbol: ['sac', 1], aliases: ['Kalos the Guardian'], modes: { Easy: 937500000, Normal: 1300000000, Chaos: 2600000000, Extreme: 5200000000 } },

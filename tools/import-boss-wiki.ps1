@@ -20,7 +20,8 @@ $Api = 'https://maplestorywiki.net/api.php'
 
 # Boss id (data/bosses.js) -> wiki page with the boss infobox and drops.
 $Pages = [ordered]@{
-  black_mage = 'Black Mage/Monster'; jupiter = 'Jupiter/Monster'; kaling = 'Kaling/Monster'; first_adversary = 'First Adversary'
+  black_mage = 'Black Mage/Monster'; jupiter = 'Jupiter/Monster'; bellona = 'Bellona/Monster'; kaling = 'Kaling/Monster'
+  first_adversary = 'First Adversary'
   kalos = 'Kalos/Monster'; seren = 'Seren/Monster'; baldrix = 'Baldrix/Monster'; malefic_star = 'Malefic Star'; limbo = 'Limbo/Monster'
   lotus = 'Lotus/Monster'; verus_hilla = 'Hilla/Monster (Reborn)'; darknell = 'Guard Captain Darknell/Monster'; will = 'Will/Monster'
   slime = 'Guardian Angel Slime'; gloom = 'Giant Monster Gloom'; lucid = 'Lucid/Monster'; damien = 'Damien/Monster'
@@ -37,7 +38,7 @@ $Prefix = @{ dropEquipment = 'Eqp'; dropSetup = 'Setup'; dropUse = 'Use'; dropEt
 # drop; "sig" are a boss's own items: selection boxes, fragments to collect, Exceptional Hammers, its ring.
 # Crafting materials (Confusion Fragment, Primal Essence), potions, scrolls, cubes and crystals don't match.
 $Groups = @(
-  @('sig', 'Selection Box|Exceptional Hammer|Lingering Twisted Desire|Trace of Eternal Loyalty|Whisper of Ancient Resolve|Entanglement Ring|Fantasy Fragment|Captivating Fragment'),
+  @('sig', 'Selection Box|Exceptional Hammer|Lingering Twisted Desire|Enduring Vengeance|Trace of Eternal Loyalty|Whisper of Ancient Resolve|Entanglement Ring|Fantasy Fragment|Captivating Fragment'),
   @('box', 'Arcane Umbra|AbsoLab|Eternal'),
   @('ring', 'Boss Ring Box'),
   @('erda', 'Sol Erda'),
