@@ -5,25 +5,26 @@
 #
 # Sources (checked 2026-12-17):
 # - 3rd skill (Skill III): Nexon's v.273 "Maplayer One Part 2" patch notes, 3rd HEXA Skill Node list
-#   (https://www.nexon.com/maplestory/news/update/49130). Kain's row also lists the HEXA Strike Arrow and
-#   HEXA Phantom Blade it links to; only its two new skills are named here.
+#   (https://www.nexon.com/maplestory/news/update/49130). Where a row lists several components ("Geis of
+#   Lugh/Deireadh of Lugh"), the skill's name is the first one, so only that is used (the user, 2026-12-17).
 # - 3rd common node (Common III): Nexon's v.271 patch notes, 3rd HEXA Common Node list
 #   (https://www.nexon.com/maplestory/news/update/44597), without the "HEXA " prefix.
+# Masteries keep "A / B" names: those nodes really hold several skills.
 # - Lethe (not in the tracker sheet): the MapleStory wiki's Lethe/Skills page (HEXA Matrix section).
 
 $GmsNames = @{
   # 3rd skill
   'hero.skillCore3'                    = 'Exquisite Wrath'
-  'dark_knight.skillCore3'             = "Darkness's Grace / Darkness's Grace: Evil Eye of Devastation"
+  'dark_knight.skillCore3'             = "Darkness's Grace"
   'paladin.skillCore3'                 = 'Divine Convergence'
   'arch_mage_ice_lightning.skillCore3' = 'Subzero Flash'
   'arch_mage_fire_poison.skillCore3'   = 'Infernal Wave'
   'bishop.skillCore3'                  = 'Vow of Angels'
   'bowmaster.skillCore3'               = 'Eye of Aquila'
-  'marksman.skillCore3'                = 'Lethal Barrage / Lethal Burst'
-  'pathfinder.skillCore3'              = 'Quintessence Burst / Ancient Burst'
+  'marksman.skillCore3'                = 'Lethal Barrage'
+  'pathfinder.skillCore3'              = 'Quintessence Burst'
   'night_lord.skillCore3'              = 'Shadow Ritual'
-  'shadower.skillCore3'                = 'Silent Void / Assassinate: Annihilation / Pulverize: Annihilation'
+  'shadower.skillCore3'                = 'Silent Void'
   'dual_blade.skillCore3'              = 'Whirlwind of Steel'
   'corsair.skillCore3'                 = 'Tern the Tide'
   'buccaneer.skillCore3'               = 'Advent of Scylla'
@@ -34,10 +35,10 @@ $GmsNames = @{
   'wind_archer.skillCore3'             = 'Sylvan Breath'
   'night_walker.skillCore3'            = 'Umbral Throw'
   'thunder_breaker.skillCore3'         = 'Sea Emperor Smash'
-  'aran.skillCore3'                    = 'Maha Unleashed / Beyond Blade Absolute / Final Beyond Blade Absolute'
+  'aran.skillCore3'                    = 'Maha Unleashed'
   'luminous.skillCore3'                = 'Absolute Gravity'
-  'evan.skillCore3'                    = 'Dragon Soar / Vertical Plummet / Return Soar'
-  'mercedes.skillCore3'                = 'Stampede of Belit / Glory of Belit'
+  'evan.skillCore3'                    = 'Dragon Soar'
+  'mercedes.skillCore3'                = 'Glory of Belit'
   'phantom.skillCore3'                 = 'Fleche Retour'
   'shade.skillCore3'                   = 'Loving Downpour'
   'blaster.skillCore3'                 = 'Overheat Punch'
@@ -50,7 +51,7 @@ $GmsNames = @{
   'lethe.skillCore3'                   = 'Devouring Shadow'
   'kaiser.skillCore3'                  = 'Draconic Devastation'
   'angelic_buster.skillCore3'          = 'Hearts in Harmony'
-  'kain.skillCore3'                    = '[Possess] Strike Impact / [Execute] Phantom Requiem'
+  'kain.skillCore3'                    = '[Possess] Strike Impact'
   'cadena.skillCore3'                  = 'Chain Arts: Cyclone'
   'zero.skillCore3'                    = "Time's Dominion"
   'adele.skillCore3'                   = 'Aether Torrent'
@@ -64,14 +65,14 @@ $GmsNames = @{
   'hayato.skillCore3'                  = 'Misty Echo'
   'kanna.skillCore3'                   = 'Order: Fly Heavenly Arrow'
   'lynn.skillCore3'                    = 'Tooth and Claw'
-  'mo_xuan.skillCore3'                 = 'Supreme Divine Assault / Divine Art: Sky-Shattering Strike'
+  'mo_xuan.skillCore3'                 = 'Supreme Divine Assault'
   'sia.stellar-remnants'               = 'Stellar Remnants'
   'erel.geis-of-lugh'                  = 'Geis of Lugh'
 
   # 3rd common node
-  'hero.generalCore3'                    = 'Blitz Shield / Blitz Burst'
-  'paladin.generalCore3'                 = 'Blitz Shield / Blitz Burst'
-  'dark_knight.generalCore3'             = 'Blitz Shield / Blitz Burst'
+  'hero.generalCore3'                    = 'Blitz Shield'
+  'paladin.generalCore3'                 = 'Blitz Shield'
+  'dark_knight.generalCore3'             = 'Blitz Shield'
   'arch_mage_fire_poison.generalCore3'   = 'Arcane Overdrive'
   'arch_mage_ice_lightning.generalCore3' = 'Arcane Overdrive'
   'bishop.generalCore3'                  = 'Arcane Overdrive'

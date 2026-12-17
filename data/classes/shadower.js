@@ -14,7 +14,7 @@ MapleData.addClass({
   nodes: [
     { id: "skillCore1", name: "Halve Cut", nameKo: "일도양단", group: "skill", role: "Origin", min: 1, max: 30, icon: "data/icons/shadower/skillCore1.png", cost: "origin" },
     { id: "skillCore2", name: "Covetous Darkness", nameKo: "어센틱 다크니스", group: "skill", role: "Ascent", max: 30, icon: "data/icons/shadower/skillCore2.png", cost: "skill" },
-    { id: "skillCore3", name: "Silent Void / Assassinate: Annihilation / Pulverize: Annihilation", short: "Silent Void", nameKo: "무아지경", group: "skill", role: "Skill III", max: 30, icon: "data/icons/shadower/skillCore3.png", cost: "skill3" },
+    { id: "skillCore3", name: "Silent Void", nameKo: "무아지경", group: "skill", role: "Skill III", max: 30, icon: "data/icons/shadower/skillCore3.png", cost: "skill3" },
     { id: "masteryCore1", name: "Assassinate", nameKo: "암살 VI", group: "mastery", role: "Mastery", max: 30, icon: "data/icons/shadower/masteryCore1.png", cost: "mastery" },
     { id: "masteryCore2", name: "Meso Explosion", nameKo: "메소 익스플로젼 VI", group: "mastery", role: "Mastery", max: 30, icon: "data/icons/shadower/masteryCore2.png", cost: "mastery" },
     { id: "masteryCore3", name: "Cruel Stab / Dark Flare", short: "Cruel Stab", nameKo: "다크 플레어 VI/크루얼 스탭 VI", group: "mastery", role: "Mastery", max: 30, icon: "data/icons/shadower/masteryCore3.png", cost: "mastery" },

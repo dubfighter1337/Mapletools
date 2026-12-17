@@ -25,7 +25,7 @@ MapleData.addClass({
     { id: "reinCore4", name: "Sword Illusion", nameKo: "소드 일루전", group: "boost", role: "Boost", max: 30, icon: "data/icons/hero/reinCore4.png", cost: "boost" },
     { id: "generalCore1", name: "Sol Janus: Dawn / Sol Janus: Twilight", short: "Sol Janus", group: "common", role: "Common", max: 30, icon: "data/icons/common/sol-janus.png", cost: "common" },
     { id: "generalCore2", name: "Sol Hecate: Styx / Charon / Phlegethon", short: "Sol Hecate", group: "common", role: "Common", max: 30, icon: "data/icons/common/sol-hecate.png", cost: "common" },
-    { id: "generalCore3", name: "Blitz Shield / Blitz Burst", short: "Blitz Shield", nameKo: "블리츠 실드 VI", group: "common", role: "Common III", max: 30, icon: "data/icons/hero/generalCore3.png", cost: "common3" },
+    { id: "generalCore3", name: "Blitz Shield", nameKo: "블리츠 실드 VI", group: "common", role: "Common III", max: 30, icon: "data/icons/hero/generalCore3.png", cost: "common3" },
     { id: "hexaStat1", name: "HEXA Stat I", group: "stat", role: "HEXA Stat", max: 20, icon: "data/icons/common/hexa-stat-1.png" },
     { id: "hexaStat2", name: "HEXA Stat II", group: "stat", role: "HEXA Stat", max: 20, icon: "data/icons/common/hexa-stat-2.png" },
     { id: "hexaStat3", name: "HEXA Stat III", group: "stat", role: "HEXA Stat", max: 20, icon: "data/icons/common/hexa-stat-3.png" },

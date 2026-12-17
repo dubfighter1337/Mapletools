@@ -14,7 +14,7 @@ MapleData.addClass({
   nodes: [
     { id: "skillCore1", name: "Zodiac Burst", nameKo: "조디악 버스트", group: "skill", role: "Origin", min: 1, max: 30, icon: "data/icons/evan/skillCore1.png", cost: "origin" },
     { id: "skillCore2", name: "United Horizons", nameKo: "유니온 드라이브", group: "skill", role: "Ascent", max: 30, icon: "data/icons/evan/skillCore2.png", cost: "skill" },
-    { id: "skillCore3", name: "Dragon Soar / Vertical Plummet / Return Soar", short: "Dragon Soar", nameKo: "드래곤 소어/버티컬 피니셔/소어-돌아와!", group: "skill", role: "Skill III", max: 30, icon: "data/icons/evan/skillCore3.png", cost: "skill3" },
+    { id: "skillCore3", name: "Dragon Soar", nameKo: "드래곤 소어/버티컬 피니셔/소어-돌아와!", group: "skill", role: "Skill III", max: 30, icon: "data/icons/evan/skillCore3.png", cost: "skill3" },
     { id: "masteryCore1", name: "Mana Burst", nameKo: "서클 오브 마나 VI", group: "mastery", role: "Mastery", max: 30, icon: "data/icons/evan/masteryCore1.png", cost: "mastery" },
     { id: "masteryCore2", name: "Thunder Circle / Dragon Flash / Thunder Flash / Wind Flash", short: "Thunder Circle", nameKo: "드래곤 스위프트 VI/서클 오브 썬더 VI/스위프트 오브 썬더 VI/스위프트 오브 윈드 VI", group: "mastery", role: "Mastery", max: 30, icon: "data/icons/evan/masteryCore2.png", cost: "mastery" },
     { id: "masteryCore3", name: "Earth Dive / Dragon Dive / Thunder Dive / Earth Circle", short: "Earth Dive", nameKo: "드래곤 다이브 VI/다이브 오브 썬더 VI/서클 오브 어스 VI/다이브 오브 어스 VI", group: "mastery", role: "Mastery", max: 30, icon: "data/icons/evan/masteryCore3.png", cost: "mastery" },

@@ -18,7 +18,7 @@ MapleData.addClass({
   nodes: [
     { id: "skillCore1", name: "Dead Space", nameKo: "데드 스페이스", group: "skill", role: "Origin", min: 1, max: 30, icon: "data/icons/dark_knight/skillCore1.png", cost: "origin" },
     { id: "skillCore2", name: "Dark Halidom", nameKo: "다크 헬리덤", group: "skill", role: "Ascent", max: 30, icon: "data/icons/dark_knight/skillCore2.png", cost: "skill" },
-    { id: "skillCore3", name: "Darkness's Grace / Darkness's Grace: Evil Eye of Devastation", short: "Darkness's Grace", nameKo: "다크니스 오브 그레이스", group: "skill", role: "Skill III", max: 30, icon: "data/icons/dark_knight/skillCore3.png", cost: "skill3" },
+    { id: "skillCore3", name: "Darkness's Grace", nameKo: "다크니스 오브 그레이스", group: "skill", role: "Skill III", max: 30, icon: "data/icons/dark_knight/skillCore3.png", cost: "skill3" },
     { id: "masteryCore1", name: "Gungnir's Descent", nameKo: "궁니르 디센트 VI", group: "mastery", role: "Mastery", max: 30, icon: "data/icons/dark_knight/masteryCore1.png", cost: "mastery" },
     { id: "masteryCore2", name: "Dark Impale / Nightshade Explosion", short: "Dark Impale", nameKo: "다크 임페일 VI/다크 신서시스 VI", group: "mastery", role: "Mastery", max: 30, icon: "data/icons/dark_knight/masteryCore2.png", cost: "mastery" },
     { id: "masteryCore3", name: "Beholder Revenge / Final Attack", short: "Beholder Revenge", nameKo: "파이널 어택 VI/비홀더스 리벤지 VI", group: "mastery", role: "Mastery", max: 30, icon: "data/icons/dark_knight/masteryCore3.png", cost: "mastery" },
@@ -29,7 +29,7 @@ MapleData.addClass({
     { id: "reinCore4", name: "Darkness Aura", nameKo: "다크니스 오라", group: "boost", role: "Boost", max: 30, icon: "data/icons/dark_knight/reinCore4.png", cost: "boost" },
     { id: "generalCore1", name: "Sol Janus: Dawn / Sol Janus: Twilight", short: "Sol Janus", group: "common", role: "Common", max: 30, icon: "data/icons/common/sol-janus.png", cost: "common" },
     { id: "generalCore2", name: "Sol Hecate: Styx / Charon / Phlegethon", short: "Sol Hecate", group: "common", role: "Common", max: 30, icon: "data/icons/common/sol-hecate.png", cost: "common" },
-    { id: "generalCore3", name: "Blitz Shield / Blitz Burst", short: "Blitz Shield", nameKo: "블리츠 실드 VI", group: "common", role: "Common III", max: 30, icon: "data/icons/dark_knight/generalCore3.png", cost: "common3" },
+    { id: "generalCore3", name: "Blitz Shield", nameKo: "블리츠 실드 VI", group: "common", role: "Common III", max: 30, icon: "data/icons/dark_knight/generalCore3.png", cost: "common3" },
     { id: "hexaStat1", name: "HEXA Stat I", group: "stat", role: "HEXA Stat", max: 20, icon: "data/icons/common/hexa-stat-1.png" },
     { id: "hexaStat2", name: "HEXA Stat II", group: "stat", role: "HEXA Stat", max: 20, icon: "data/icons/common/hexa-stat-2.png" },
     { id: "hexaStat3", name: "HEXA Stat III", group: "stat", role: "HEXA Stat", max: 20, icon: "data/icons/common/hexa-stat-3.png" },

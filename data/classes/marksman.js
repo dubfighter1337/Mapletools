@@ -14,7 +14,7 @@ MapleData.addClass({
   nodes: [
     { id: "skillCore1", name: "Final Aim", nameKo: "파이널 에임", group: "skill", role: "Origin", min: 1, max: 30, icon: "data/icons/marksman/skillCore1.png", cost: "origin" },
     { id: "skillCore2", name: "Fatal Trigger", nameKo: "페이탈 트리거", group: "skill", role: "Ascent", max: 30, icon: "data/icons/marksman/skillCore2.png", cost: "skill" },
-    { id: "skillCore3", name: "Lethal Barrage / Lethal Burst", short: "Lethal Barrage", nameKo: "리썰 퍼니셔", group: "skill", role: "Skill III", max: 30, icon: "data/icons/marksman/skillCore3.png", cost: "skill3" },
+    { id: "skillCore3", name: "Lethal Barrage", nameKo: "리썰 퍼니셔", group: "skill", role: "Skill III", max: 30, icon: "data/icons/marksman/skillCore3.png", cost: "skill3" },
     { id: "masteryCore1", name: "Snipe", nameKo: "스나이핑 VI", group: "mastery", role: "Mastery", max: 30, icon: "data/icons/marksman/masteryCore1.png", cost: "mastery" },
     { id: "masteryCore2", name: "Piercing", nameKo: "피어싱 VI", group: "mastery", role: "Mastery", max: 30, icon: "data/icons/marksman/masteryCore2.png", cost: "mastery" },
     { id: "masteryCore3", name: "Frostprey / Bolt Burst", short: "Frostprey", nameKo: "프리져 VI/볼트 스위프트 VI", group: "mastery", role: "Mastery", max: 30, icon: "data/icons/marksman/masteryCore3.png", cost: "mastery" },

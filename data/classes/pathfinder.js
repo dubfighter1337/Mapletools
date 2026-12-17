@@ -14,7 +14,7 @@ MapleData.addClass({
   nodes: [
     { id: "skillCore1", name: "Forsaken Relic", nameKo: "포세이큰 렐릭", group: "skill", role: "Origin", min: 1, max: 30, icon: "data/icons/pathfinder/skillCore1.png", cost: "origin" },
     { id: "skillCore2", name: "Piercing Relic", nameKo: "렐릭 페네트레이션", group: "skill", role: "Ascent", max: 30, icon: "data/icons/pathfinder/skillCore2.png", cost: "skill" },
-    { id: "skillCore3", name: "Quintessence Burst / Ancient Burst", short: "Quintessence Burst", nameKo: "마테리얼 버스트", group: "skill", role: "Skill III", max: 30, icon: "data/icons/pathfinder/skillCore3.png", cost: "skill3" },
+    { id: "skillCore3", name: "Quintessence Burst", nameKo: "마테리얼 버스트", group: "skill", role: "Skill III", max: 30, icon: "data/icons/pathfinder/skillCore3.png", cost: "skill3" },
     { id: "masteryCore1", name: "Cardinal Blast", nameKo: "카디널 블래스트 VI/에디셔널 블래스트 VI", group: "mastery", role: "Mastery", max: 30, icon: "data/icons/pathfinder/masteryCore1.png", cost: "mastery" },
     { id: "masteryCore2", name: "Cardinal Deluge / Bountiful Deluge", short: "Cardinal Deluge", nameKo: "카디널 디스차지 VI/에디셔널 디스차지 VI", group: "mastery", role: "Mastery", max: 30, icon: "data/icons/pathfinder/masteryCore2.png", cost: "mastery" },
     { id: "masteryCore3", name: "Edge of Resonance / Cardinal Torrent / Ancient Astra", short: "Edge of Resonance", nameKo: "카디널 트랜지션 VI/엣지 오브 레조넌스 VI/에인션트 아스트라 VI", group: "mastery", role: "Mastery", max: 30, icon: "data/icons/pathfinder/masteryCore3.png", cost: "mastery" },

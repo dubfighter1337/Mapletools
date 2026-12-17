@@ -14,7 +14,7 @@ MapleData.addClass({
   nodes: [
     { id: "skillCore1", name: "Endgame", nameKo: "엔드 게임", group: "skill", role: "Origin", min: 1, max: 30, icon: "data/icons/aran/skillCore1.png", cost: "origin" },
     { id: "skillCore2", name: "Hailstorm Howl", nameKo: "프로스트 블러스터", group: "skill", role: "Ascent", max: 30, icon: "data/icons/aran/skillCore2.png", cost: "skill" },
-    { id: "skillCore3", name: "Maha Unleashed / Beyond Blade Absolute / Final Beyond Blade Absolute", short: "Maha Unleashed", nameKo: "마하 언리시드", group: "skill", role: "Skill III", max: 30, icon: "data/icons/aran/skillCore3.png", cost: "skill3" },
+    { id: "skillCore3", name: "Maha Unleashed", nameKo: "마하 언리시드", group: "skill", role: "Skill III", max: 30, icon: "data/icons/aran/skillCore3.png", cost: "skill3" },
     { id: "masteryCore1", name: "Beyond Blade", nameKo: "비욘더 VI", group: "mastery", role: "Mastery", max: 30, icon: "data/icons/aran/masteryCore1.png", cost: "mastery" },
     { id: "masteryCore2", name: "Hunter's Prey", nameKo: "부스트 엔드-헌터즈 타겟팅 VI", group: "mastery", role: "Mastery", max: 30, icon: "data/icons/aran/masteryCore2.png", cost: "mastery" },
     { id: "masteryCore3", name: "Last Stand", nameKo: "하이퍼 부스트 엔드-라스트 스탠드 VI", group: "mastery", role: "Mastery", max: 30, icon: "data/icons/aran/masteryCore3.png", cost: "mastery" },
