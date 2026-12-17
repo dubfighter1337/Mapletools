@@ -177,6 +177,7 @@ Covers all 54 classes.
 | Hoyoung, Ren | HEXA Matrix | Soushi's HEXA tracker (MapleScouter priority orders: the 2 with the 3rd skill) |
 | Erel Light, Sia Astelle | Erda Link | Erel / Sia Erda Link trackers ("Vinny Prog" order) |
 | The other 50 | HEXA Matrix | [Metumtam](https://github.com/darealshekel/Metumtam) (MapleScouter orders, fragment- and Sol Erda-limited) |
+| Dark Knight (extra) | HEXA Matrix | LazyVista's GMS charts (fragment- and Sol Erda-limited), default; MapleScouter's after them |
 
 All data lives in this folder (`data/`). The app never talks to Google Sheets or other sites.
 Metumtam's orders for 48 classes were calculated with KMS data, so some skills can be ahead of GMS;
@@ -269,7 +270,8 @@ powershell -ExecutionPolicy Bypass -File tools\import-metumtam.ps1
 powershell -ExecutionPolicy Bypass -File tools\import-metumtam.ps1 -Only kain,lara
 ```
 
-It skips `hoyoung`, `ren`, `erel` and `sia` (they have their own sources; change with `-Skip`), downloads
+It skips `hoyoung`, `ren`, `erel`, `sia` and `dark_knight` (they have their own sources or orders; change
+with `-Skip`), downloads
 icons it doesn't have yet, adds Sol Janus (not in Metumtam's orders), and treats each HEXA Stat step as
 "level that stat node to 20". Metumtam's names are KMS translations (third skill nodes only have a
 Korean name), so when it's done it runs `tools\import-names.ps1` (below) on the classes it wrote.
@@ -322,6 +324,22 @@ come from `data/hexa-costs.js` as for every class. Add a class done this way to 
 
 Wind Archer used this from 2026-12-03 to 2026-12-16 (the example above). That sheet has no Sylph's Breath, the
 3rd skill, so since the 3rd skill went live Wind Archer is back on MapleScouter's orders, which have it.
+
+### A priority order from a picture
+
+Some guides are images: a grid of skill icons with "lv. N" under each, read left to right. Dark Knight's
+GMS orders come from LazyVista's (XseedGames) "Dark Knight 6th Job Optimization GMS" charts, typed in by
+hand on December 17, 2026: "Fragments" and "Energy" (Sol Erda). They come first in `dark_knight.js`, the
+Fragments one as the default, with MapleScouter's two after them. Dark Knight is in the Metumtam importer's
+`-Skip` list so a refresh doesn't drop them. Notes on reading such a chart:
+
+- Match each icon to a node by its picture (the chart uses the same in-game icons as `data/icons/`), then
+  check that every node's levels only go up and end at 30. A chart may jump (Darkness of Grace starts at
+  "lv. 3"; Gungnir's Descent goes 9 -> 15), and the planner takes a jump as one step.
+- HEXA Stat tiles: "Unlock" is level 1, "Until N" is level N and "Max it" is 20, each with a note.
+- To make a new order the default for people who already opened the class, put it first and add
+  `oldDefaultOrder: "<previous first order id>"` to the class: anyone still on that order who never picked
+  one in the Priority box moves to the new first order. An order someone picked themselves stays.
 
 ### Icons
 

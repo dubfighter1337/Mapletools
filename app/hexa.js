@@ -60,6 +60,10 @@
       saveState();
     }
     if (!cls.orders.some((o) => o.id === cs.order)) cs.order = cls.orders[0] && cls.orders[0].id;
+    // The class got a new default order: anyone still on the old default who never picked one moves along.
+    if (cls.oldDefaultOrder && cs.order === cls.oldDefaultOrder && !cs.orderPicked) {
+      cs.order = D.startingOrders[cls.id] || cls.orders[0].id;
+    }
     return cs;
   }
 
@@ -712,7 +716,9 @@
     });
 
     $('order-select').addEventListener('change', (e) => {
-      classState(current).order = e.target.value;
+      const cs = classState(current);
+      cs.order = e.target.value;
+      cs.orderPicked = true;
       saveState();
       render();
     });

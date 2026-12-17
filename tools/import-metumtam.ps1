@@ -19,8 +19,9 @@ param(
   [string[]]$Only,
   # Classes that come from elsewhere: Soushi's sheets (hoyoung, ren), the Erda Link trackers (erel, sia),
   # and any class whose priority order comes from a tracker sheet (tools/import-order.ps1). Wind Archer had
-  # one until 2026-12-16; that sheet has no 3rd skill, so it's back on MapleScouter's orders.
-  [string[]]$Skip = @('hoyoung', 'ren', 'erel', 'sia')
+  # one until 2026-12-16; that sheet has no 3rd skill, so it's back on MapleScouter's orders. Dark Knight has
+  # LazyVista's GMS orders typed in by hand (2026-12-17) next to MapleScouter's, so it's skipped too.
+  [string[]]$Skip = @('hoyoung', 'ren', 'erel', 'sia', 'dark_knight')
 )
 
 $ErrorActionPreference = 'Stop'
