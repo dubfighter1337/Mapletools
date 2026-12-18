@@ -396,7 +396,8 @@ Summon Oni, Tengu and Orochi (the old ones were KMS art that didn't match the ch
   one in the Priority box moves to the new first order. An order someone picked themselves stays.
 - When an order is only a rough guide, add `orderWarning: "<text>"` to the class: the planner shows it in a red
   box above the class name and the Priority box, and the importers keep that line when they rewrite the file.
-  Kanna, Hayato, Lynn, Mo Xuan, Erel and Sia have one (December 17, 2026): the community is still working out
+  Hayato, Lynn, Mo Xuan, Erel and Sia have one (December 17, 2026; Kanna had one until December 18, when its
+  chart order with the 3rd skill counted as up to date): the community is still working out
   the most efficient order with the 3rd skill, but leveling it to 1 is always correct. Lynn's also says its
   orders are only a guideline: after MSEA's balance changes (not in GMS yet) there's no new guide, so they're
   MapleScouter's with Tooth and Claw right after each Beast's Rage step, on Lynn mains' advice (both do about
